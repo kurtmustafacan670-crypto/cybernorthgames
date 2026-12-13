@@ -19,8 +19,24 @@
             font-family: 'Rajdhani', sans-serif;
             min-height: 100vh;
             overflow-x: hidden;
-            padding-left: 280px; /* Sol Kütüphane alanı için boşluk */
+            padding-left: 280px;
             transition: padding-left 0.3s ease;
+        }
+
+        /* ================= ANONS BANDI ================= */
+        .announcement-bar {
+            background: linear-gradient(90deg, #ff007f, #8338ec, #00f3ff);
+            color: #040108;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            font-weight: 900;
+            text-align: center;
+            padding: 9px 16px;
+            letter-spacing: 1px;
+            position: sticky;
+            top: 0;
+            z-index: 150;
+            box-shadow: 0 2px 15px rgba(255, 0, 127, 0.45);
         }
 
         /* ================= SOL KÜTÜPHANE PANELİ ================= */
@@ -143,11 +159,6 @@
             transition: 0.2s;
         }
 
-        .lib-use-btn:hover {
-            box-shadow: 0 0 12px rgba(0, 243, 255, 0.8);
-        }
-
-        /* Mobil Ekran Uyumluluğu */
         @media (max-width: 900px) {
             body {
                 padding-left: 0;
@@ -161,7 +172,7 @@
             }
         }
 
-        /* ================= MODALLAR (GİRİŞ / BAKİYE / ADMIN) ================= */
+        /* ================= MODALLAR ================= */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -175,28 +186,33 @@
             align-items: center;
             z-index: 99999;
             padding: 20px;
+            overflow-y: auto;
         }
 
         .modal-box {
             background: rgba(18, 6, 36, 0.98);
             border: 2px solid #00f3ff;
             border-radius: 18px;
-            padding: 35px 30px;
-            max-width: 430px;
+            padding: 30px 26px;
+            max-width: 440px;
             width: 100%;
             text-align: center;
             box-shadow: 0 0 40px rgba(0, 243, 255, 0.35);
             position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
         }
 
         .modal-box.admin-theme {
+            max-width: 620px;
             border-color: #ffbe0b;
             box-shadow: 0 0 40px rgba(255, 190, 11, 0.4);
+            text-align: left;
         }
 
         .modal-box h2 {
             font-family: 'Orbitron', sans-serif;
-            font-size: 22px;
+            font-size: 20px;
             color: #00f3ff;
             margin-bottom: 10px;
             letter-spacing: 1px;
@@ -204,24 +220,25 @@
 
         .modal-box.admin-theme h2 {
             color: #ffbe0b;
+            text-align: center;
         }
 
         .modal-box p {
             color: #cbbbe8;
             font-size: 14px;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
 
         .modal-input {
             width: 100%;
-            padding: 13px 15px;
-            margin-bottom: 14px;
+            padding: 11px 14px;
+            margin-bottom: 11px;
             border-radius: 10px;
             border: 1px solid #ff007f;
             background: rgba(9, 3, 18, 0.95);
             color: #ffffff;
             font-family: 'Orbitron', sans-serif;
-            font-size: 14px;
+            font-size: 13px;
             outline: none;
         }
 
@@ -232,13 +249,13 @@
 
         .modal-btn {
             width: 100%;
-            padding: 13px;
+            padding: 12px;
             border-radius: 10px;
             background: linear-gradient(90deg, #ff007f, #8338ec);
             color: #ffffff;
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
-            font-size: 14px;
+            font-size: 13px;
             border: none;
             cursor: pointer;
             letter-spacing: 1px;
@@ -261,9 +278,36 @@
             background: none;
             border: none;
             color: #ff007f;
-            font-size: 22px;
+            font-size: 24px;
             font-weight: bold;
             cursor: pointer;
+        }
+
+        .admin-section-card {
+            background: rgba(11, 3, 24, 0.92);
+            border: 1px solid rgba(255, 190, 11, 0.3);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .admin-section-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            color: #00f3ff;
+            margin-bottom: 10px;
+        }
+
+        .admin-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 550px) {
+            .admin-row-2 {
+                grid-template-columns: 1fr;
+            }
         }
 
         /* ================= ÜST MENÜ ================= */
@@ -271,11 +315,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 18px 5%;
+            padding: 16px 5%;
             background: rgba(9, 3, 18, 0.92);
             border-bottom: 1px solid rgba(255, 0, 127, 0.25);
             position: sticky;
-            top: 0;
+            top: 32px;
             z-index: 100;
             backdrop-filter: blur(8px);
             flex-wrap: wrap;
@@ -284,7 +328,7 @@
 
         .logo {
             font-family: 'Orbitron', sans-serif;
-            font-size: 19px;
+            font-size: 18px;
             font-weight: 900;
             letter-spacing: 2px;
             background: linear-gradient(90deg, #00f3ff, #ff007f);
@@ -544,19 +588,22 @@
             line-height: 1.9;
         }
 
-        /* ================= MAĞAZA ================= */
+        /* ================= MAĞAZA & KONSOL KARTLARI ================= */
         .cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 28px;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 24px;
         }
 
         .card {
             background: rgba(17, 7, 34, 0.92);
             border: 1px solid rgba(0, 243, 255, 0.3);
             border-radius: 16px;
-            padding: 28px 22px;
+            padding: 26px 22px;
             text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .card.featured {
@@ -564,16 +611,20 @@
             box-shadow: 0 0 25px rgba(255, 190, 11, 0.25);
         }
 
+        .card.console-card {
+            border-color: rgba(0, 243, 255, 0.5);
+        }
+
         .card h3 {
             font-family: 'Orbitron', sans-serif;
-            font-size: 21px;
+            font-size: 19px;
             margin-bottom: 10px;
             color: #ffffff;
         }
 
         .price {
             font-family: 'Orbitron', sans-serif;
-            font-size: 32px;
+            font-size: 30px;
             font-weight: 900;
             color: #00ff66;
             margin-bottom: 16px;
@@ -583,11 +634,11 @@
         .card ul {
             list-style: none;
             color: #cbbbe8;
-            margin-bottom: 24px;
-            line-height: 1.9;
+            margin-bottom: 22px;
+            line-height: 1.85;
             font-size: 15px;
             text-align: left;
-            padding-left: 12px;
+            padding-left: 10px;
         }
 
         .buy-btn {
@@ -706,7 +757,6 @@
             min-height: 22px;
         }
 
-        /* İndirme İlerleme Barı */
         .progress-container {
             margin-top: 18px;
             display: none;
@@ -773,15 +823,20 @@
 </head>
 <body>
 
-    <!-- ================= SOL KÜTÜPHANE PANELİ ================= -->
+    <!-- SİTE ÜST ANONS BANDI -->
+    <div id="siteAnnouncementBar" class="announcement-bar">
+        📢 DUYURU: Grand Real City Auto 2 ön siparişleri açıldı! Kütüphanendeki kod ile ön yüklemeyi başlatabilirsin.
+    </div>
+
+    <!-- SOL KÜTÜPHANE PANELİ -->
     <aside class="library-sidebar">
         <div class="library-header">
             <span>🎮</span> KÜTÜPHANEM
         </div>
         <div id="libraryList" class="library-list">
             <div class="library-empty">
-                Kütüphanende henüz oyun yok.<br><br>
-                Mağazadan oyunu satın aldığında özel aktivasyon kodun burada görünecek!
+                Kütüphanende henüz oyun veya konsol yok.<br><br>
+                Mağazadan satın aldığında özel kodun veya konsolun burada görünecek!
             </div>
         </div>
     </aside>
@@ -792,11 +847,11 @@
             <h2>CYBERNORTH PORTAL</h2>
             <p>Mağazaya ve Kütüphaneye erişmek için oturum açın.</p>
             <input type="text" id="loginUsername" class="modal-input" placeholder="Kullanıcı Adı (Örn: Oyuncu123)">
-            <input type="password" id="loginPassword" class="modal-input" placeholder="Şifre (Admin için: 2026)">
+            <input type="password" id="loginPassword" class="modal-input" placeholder="Admin Şifresi (Varsayılan: 2026)">
             <button onclick="handleLogin()" class="modal-btn">GİRİŞ YAP</button>
             <p id="loginError" style="color:#ff007f; margin-top:12px; margin-bottom:0; font-weight:700;"></p>
             <div style="margin-top:15px; font-size:12px; color:#8d7ba8;">
-                * Kurucu girişi için kullanıcı adına <strong>MUSTAFA</strong>, şifreye <strong>2026</strong> yazın.
+                * Kurucu girişi için kullanıcı adına <strong>MUSTAFA</strong> yazın.
             </div>
         </div>
     </div>
@@ -818,16 +873,73 @@
         </div>
     </div>
 
-    <!-- 3. ADMIN PANELİ (Sadece Mustafa / Admin Girişinde) -->
+    <!-- 3. GELİŞMİŞ KURUCU ADMIN PANELİ -->
     <div id="adminModal" class="modal-overlay" style="display: none;">
         <div class="modal-box admin-theme">
             <button class="close-modal" onclick="closeModal('adminModal')">&times;</button>
-            <h2>👑 KURUCU ADMIN PANELİ</h2>
-            <p>Hoş geldin <strong>Mustafa</strong>! Buradan $250 sınırına takılmadan hesabına istediğin kadar dolar ekleyebilirsin.</p>
-            <input type="number" id="adminDollarInput" class="modal-input" placeholder="Eklenecek Dolar Miktarı (Örn: 50000)">
-            <button onclick="adminAddMoney()" class="modal-btn gold-btn" style="margin-bottom:10px;">SINIRSIZ DOLAR EKLE</button>
-            <button onclick="adminResetAccount()" class="modal-btn" style="background:#2b124c; font-size:12px;">BAKİYE & KÜTÜPHANEYİ SIFIRLA</button>
-            <p id="adminMsg" style="color:#00ff66; margin-top:12px; margin-bottom:0; font-weight:700;"></p>
+            <h2>👑 KURUCU ADMIN KONTROL MERKEZİ</h2>
+            <p style="text-align:center;">Hoş geldin <strong>Mustafa</strong>! Siteyi buradan tam kontrol edebilirsin.</p>
+
+            <!-- Bakiye & Sıfırlama -->
+            <div class="admin-section-card">
+                <h3>💵 SINIRSIZ BAKİYE EKLE</h3>
+                <div class="admin-row-2">
+                    <input type="number" id="adminDollarInput" class="modal-input" placeholder="Dolar Tutarı (Örn: 10000)">
+                    <button onclick="adminAddMoney()" class="modal-btn gold-btn">DOLAR EKLE</button>
+                </div>
+                <button onclick="adminResetAccount()" class="modal-btn" style="background:#2b124c; font-size:11px; margin-top:6px;">KÜTÜPHANE & BAKİYEYİ SIFIRLA</button>
+            </div>
+
+            <!-- Anons Yapma -->
+            <div class="admin-section-card">
+                <h3>📢 SİTEDEN ANONS YAP</h3>
+                <input type="text" id="adminAnnouncementInput" class="modal-input" placeholder="Sitenin en üstünde görünecek anonsu yaz...">
+                <button onclick="adminPublishAnnouncement()" class="modal-btn">ANONS YAYINLA</button>
+            </div>
+
+            <!-- Tarih ve Zaman Değiştirme -->
+            <div class="admin-section-card">
+                <h3>⏰ ÇIKIŞ TARİHİ VE ZAMANINI DEĞİŞTİR</h3>
+                <input type="text" id="adminCountdownLabel" class="modal-input" placeholder="Sayaç Başlığı (Örn: OYUN 31 ARALIKTA YAYINDA)">
+                <div class="admin-row-2">
+                    <input type="date" id="adminDateInput" class="modal-input">
+                    <input type="time" id="adminTimeInput" class="modal-input" step="1">
+                </div>
+                <button onclick="adminUpdateCountdown()" class="modal-btn gold-btn">TARİH & SAATİ GÜNCELLE</button>
+            </div>
+
+            <!-- Yeni Oyun Versiyonu Ekleme -->
+            <div class="admin-section-card">
+                <h3>🎮 YENİ OYUN VERSİYONU EKLE</h3>
+                <div class="admin-row-2">
+                    <input type="text" id="newEditionName" class="modal-input" placeholder="Versiyon Adı (Örn: ULTIMATE EDITION)">
+                    <input type="number" id="newEditionPrice" class="modal-input" placeholder="Fiyat ($)" step="0.01">
+                </div>
+                <input type="text" id="newEditionPerks" class="modal-input" placeholder="İçindekiler (Virgülle ayır: Özel Araç, VIP Kostüm, Erken Erişim)">
+                <button onclick="adminAddEdition()" class="modal-btn">MAĞAZAYA VERSİYON EKLE</button>
+            </div>
+
+            <!-- Yeni Konsol Ekleme -->
+            <div class="admin-section-card">
+                <h3>🕹️ YENİ KONSOL EKLE</h3>
+                <div class="admin-row-2">
+                    <input type="text" id="newConsoleName" class="modal-input" placeholder="Konsol Adı (Örn: PS5 Pro)">
+                    <input type="number" id="newConsolePrice" class="modal-input" placeholder="Fiyat ($)" step="0.01">
+                </div>
+                <input type="text" id="newConsoleSpec" class="modal-input" placeholder="Özellik (Örn: 2TB SSD, 4K 120Hz)">
+                <button onclick="adminAddConsole()" class="modal-btn gold-btn">KONSOL EKLE</button>
+            </div>
+
+            <!-- Admin Şifre Değiştirme -->
+            <div class="admin-section-card">
+                <h3>🔐 ADMIN ŞİFRESİNİ DEĞİŞTİR</h3>
+                <div class="admin-row-2">
+                    <input type="password" id="newAdminPassInput" class="modal-input" placeholder="Yeni Admin Şifresi">
+                    <button onclick="adminChangePassword()" class="modal-btn">ŞİFREYİ KAYDET</button>
+                </div>
+            </div>
+
+            <div id="adminMsg" style="color:#00ff66; text-align:center; font-weight:700; font-size:14px; margin-top:8px;"></div>
         </div>
     </div>
 
@@ -838,7 +950,8 @@
             <a href="#characters">KARAKTERLER</a>
             <a href="#features">ÖZELLİKLER</a>
             <a href="#specs">SİSTEM</a>
-            <a href="#shop">SHOP ($)</a>
+            <a href="#shop">OYUN SHOP</a>
+            <a href="#consoles">KONSOL SHOP</a>
             <a href="#interactive">KOD & İNDİR</a>
         </nav>
 
@@ -846,21 +959,20 @@
             <span class="user-name-tag" id="displayUsername">Misafir</span>
             <span class="balance-tag" id="displayBalance">$0.00</span>
             <button class="wallet-btn" onclick="openModal('walletModal')">+ BAKİYE</button>
-            <button class="admin-nav-btn" id="adminPanelBtn" onclick="openModal('adminModal')">👑 ADMIN PANEL</button>
+            <button class="admin-nav-btn" id="adminPanelBtn" onclick="openAdminModal()">👑 ADMIN PANEL</button>
             <button class="logout-btn" onclick="logoutUser()">ÇIKIŞ</button>
         </div>
     </header>
 
-    <!-- Ana Hero & 31 Aralık Geri Sayım Alanı -->
+    <!-- Ana Hero & Geri Sayım Alanı -->
     <section class="hero" id="release">
         <div class="retro-sun"></div>
         <div class="badge">GRAND REAL CITY AUTO 2</div>
         <h1>ŞEHRİN KONTROLÜNÜ ELİNE AL</h1>
         <p class="subtitle">Neon ışıkların altında kuralları yeniden yazmaya hazır ol.</p>
 
-        <!-- 31 ARALIK ÇIKIŞ SAYACI (GÜN, SAAT, DAKİKA, SANİYE) -->
         <div class="countdown-container">
-            <div class="countdown-title">OYUN 31 ARALIKTA YAYINDA — ÇIKIŞA KALAN SÜRE</div>
+            <div class="countdown-title" id="dynamicCountdownTitle">OYUN 31 ARALIKTA YAYINDA — ÇIKIŞA KALAN SÜRE</div>
             <div class="countdown" id="releaseCountdown">
                 <div class="time-box"><span id="r-days">00</span><small>GÜN</small></div>
                 <div class="time-box"><span id="r-hours">00</span><small>SAAT</small></div>
@@ -933,41 +1045,25 @@
         </div>
     </section>
 
-    <!-- Mağaza Bölümü -->
+    <!-- OYUN MAĞAZASI ($) -->
     <section class="section-container" id="shop">
         <h2 class="section-title">OFFICIAL GAME SHOP ($)</h2>
-        <div class="cards">
-            <div class="card">
-                <h3>NORMAL VERSION</h3>
-                <div class="price">$49.99</div>
-                <ul>
-                    <li>✓ Oyun Aktivasyon Kodu</li>
-                    <li>✓ 3 Adet Ücretsiz Kostüm</li>
-                    <li>✓ Erken Ön Yükleme Erişimi</li>
-                </ul>
-                <button id="btn-normal" onclick="buyEdition('normal', 49.99, 'Grand Real City Auto 2 (Normal)')" class="buy-btn">SATIN AL ($49.99)</button>
-            </div>
-
-            <div class="card featured">
-                <h3>DELUXE VERSION</h3>
-                <div class="price">$79.99</div>
-                <ul>
-                    <li>✓ Deluxe Aktivasyon Kodu</li>
-                    <li>✓ 5 Özel Araç & Deniz Manzaralı Ev</li>
-                    <li>✓ VIP Kurucu Rozeti & Avantajlar</li>
-                </ul>
-                <button id="btn-deluxe" onclick="buyEdition('deluxe', 79.99, 'Grand Real City Auto 2 (Deluxe)')" class="buy-btn">SATIN AL ($79.99)</button>
-            </div>
-        </div>
+        <div id="gameEditionsGrid" class="cards"></div>
         <div id="shopStatusMsg" style="text-align:center; margin-top:20px; font-size:16px; font-weight:700;"></div>
     </section>
 
-    <!-- Kod Kullan & İndirme Merkezi -->
+    <!-- KONSOL MAĞAZASI (PS5 & XBOX SERIES X/S - GÜNCEL FİYATLAR) -->
+    <section class="section-container" id="consoles">
+        <h2 class="section-title">KONSOL MAĞAZASI (PS5 & XBOX SERIES X/S)</h2>
+        <div id="consolesGrid" class="cards"></div>
+        <div id="consoleStatusMsg" style="text-align:center; margin-top:20px; font-size:16px; font-weight:700;"></div>
+    </section>
+
+    <!-- KOD KULLAN & İNDİRME MERKEZİ -->
     <section class="section-container" id="interactive">
         <h2 class="section-title">OYUN ERİŞİM & İNDİRME MERKEZİ</h2>
         <div class="interactive-grid">
             
-            <!-- Sol Kutu: Kütüphanedeki Kodu Gir -->
             <div class="panel-box">
                 <h3 style="font-family:'Orbitron',sans-serif; color:#00f3ff; margin-bottom:15px; font-size:19px;">1. AKTİVASYON KODUNU GİR</h3>
                 <p>Oyunu satın aldıktan sonra sol taraftaki <strong>Kütüphanem</strong> bölümünde oluşan kodu buraya gir.</p>
@@ -978,7 +1074,6 @@
                 <div id="redeemResult"></div>
             </div>
 
-            <!-- Sağ Kutu: Oyunu İndir -->
             <div class="panel-box download-panel">
                 <h3 style="font-family:'Orbitron',sans-serif; color:#ff007f; margin-bottom:15px; font-size:19px;">2. OYUNU İNDİR (250 GB)</h3>
                 <p id="downloadDesc">Önce sol kutudan aktivasyon kodunu onayla, ardından indirmeyi başlat.</p>
@@ -998,7 +1093,6 @@
                     </div>
                 </div>
 
-                <!-- İndirme Bitince Çıkacak Yazı -->
                 <div id="releaseNoticeBanner" class="release-notice-banner">
                     🎉 oyun 31 aralıkta yayında
                 </div>
@@ -1047,9 +1141,70 @@
     ">7/24 CANLI DESTEK</a>
 
     <script>
-        // ================= OTURUM, KÜTÜPHANE, BAKİYE & ADMIN SİSTEMİ =================
-        let currentUser = JSON.parse(localStorage.getItem("cng_user_v2")) || null;
+        // ================= VARSAYILAN SİTE AYARLARI =================
+        const defaultEditions = [
+            {
+                id: "normal",
+                title: "NORMAL VERSION",
+                price: 49.99,
+                featured: false,
+                perks: ["Oyun Aktivasyon Kodu", "3 Adet Ücretsiz Kostüm", "Erken Ön Yükleme Erişimi"]
+            },
+            {
+                id: "deluxe",
+                title: "DELUXE VERSION",
+                price: 79.99,
+                featured: true,
+                perks: ["Deluxe Aktivasyon Kodu", "5 Özel Araç & Deniz Manzaralı Ev", "VIP Kurucu Rozeti & Avantajlar"]
+            }
+        ];
+
+        const defaultConsoles = [
+            {
+                id: "ps5_digital",
+                title: "PlayStation 5 Digital Edition",
+                price: 599.99,
+                spec: "825GB SSD • Disksiz Dijital Sürüm"
+            },
+            {
+                id: "ps5_disc",
+                title: "PlayStation 5 (Disk Sürücülü)",
+                price: 649.99,
+                spec: "1TB SSD • Ultra HD Blu-ray Disk Sürücü"
+            },
+            {
+                id: "xbox_series_s",
+                title: "Xbox Series S (512GB)",
+                price: 499.99,
+                spec: "512GB NVMe SSD • 1440p Kompakt Konsol"
+            },
+            {
+                id: "xbox_series_x",
+                title: "Xbox Series X (1TB)",
+                price: 799.99,
+                spec: "1TB SSD • Yerel 4K & Disk Sürücü"
+            }
+        ];
+
+        let siteConfig = JSON.parse(localStorage.getItem("cng_site_config_v1")) || {
+            adminPassword: "2026",
+            announcement: "📢 DUYURU: Grand Real City Auto 2 ön siparişleri açıldı! Kütüphanendeki kod ile ön yüklemeyi başlatabilirsin.",
+            countdownTitle: "OYUN 31 ARALIKTA YAYINDA — ÇIKIŞA KALAN SÜRE",
+            targetDateISO: "2026-12-31T00:00:00",
+            editions: defaultEditions,
+            consoles: defaultConsoles
+        };
+
+        let currentUser = JSON.parse(localStorage.getItem("cng_user_v3")) || null;
         let isCodeVerified = false;
+
+        function saveSiteConfig() {
+            localStorage.setItem("cng_site_config_v1", JSON.stringify(siteConfig));
+        }
+
+        function saveUser() {
+            localStorage.setItem("cng_user_v3", JSON.stringify(currentUser));
+        }
 
         function generateActivationCode() {
             const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -1060,7 +1215,9 @@
             return code;
         }
 
-        function initUserSystem() {
+        // ================= GİRİŞ & KULLANICI SİSTEMİ =================
+        function initApp() {
+            applySiteConfigUI();
             if (currentUser && currentUser.username) {
                 document.getElementById("loginModal").style.display = "none";
                 updateWalletUI();
@@ -1084,8 +1241,8 @@
             let isAdmin = false;
 
             if (upperName === "MUSTAFA" || upperName === "ADMIN") {
-                if (password !== "2026") {
-                    errorEl.innerText = "❌ Admin girişi için şifre: 2026";
+                if (password !== siteConfig.adminPassword) {
+                    errorEl.innerText = "❌ Hatalı admin şifresi!";
                     return;
                 }
                 isAdmin = true;
@@ -1095,7 +1252,7 @@
                 username: usernameRaw,
                 isAdmin: isAdmin,
                 balance: 0,
-                library: [] // { id, title, code }
+                library: []
             };
 
             saveUser();
@@ -1105,7 +1262,7 @@
         }
 
         function logoutUser() {
-            localStorage.removeItem("cng_user_v2");
+            localStorage.removeItem("cng_user_v3");
             currentUser = null;
             isCodeVerified = false;
             document.getElementById("loginUsername").value = "";
@@ -1115,70 +1272,184 @@
             renderLibrary();
         }
 
-        function saveUser() {
-            localStorage.setItem("cng_user_v2", JSON.stringify(currentUser));
-        }
-
         function updateWalletUI() {
             if (!currentUser) return;
             document.getElementById("displayUsername").innerText = (currentUser.isAdmin ? "👑 " : "👤 ") + currentUser.username;
             document.getElementById("displayBalance").innerText = "$" + currentUser.balance.toFixed(2);
             document.getElementById("adminPanelBtn").style.display = currentUser.isAdmin ? "inline-block" : "none";
-
-            const hasNormal = currentUser.library.some(item => item.id === "normal");
-            const hasDeluxe = currentUser.library.some(item => item.id === "deluxe");
-
-            const btnNormal = document.getElementById("btn-normal");
-            const btnDeluxe = document.getElementById("btn-deluxe");
-
-            if (hasNormal) {
-                btnNormal.innerText = "✓ KÜTÜPHANEDE";
-                btnNormal.classList.add("owned");
-            } else {
-                btnNormal.innerText = "SATIN AL ($49.99)";
-                btnNormal.classList.remove("owned");
-            }
-
-            if (hasDeluxe) {
-                btnDeluxe.innerText = "✓ KÜTÜPHANEDE";
-                btnDeluxe.classList.add("owned");
-            } else {
-                btnDeluxe.innerText = "SATIN AL ($79.99)";
-                btnDeluxe.classList.remove("owned");
-            }
+            renderEditions();
         }
 
-        // Sol Kütüphane Panelini Güncelle
+        // ================= MAĞAZA RENDER (OYUN VERSİYONLARI & KONSOL) =================
+        function applySiteConfigUI() {
+            document.getElementById("siteAnnouncementBar").innerText = siteConfig.announcement;
+            document.getElementById("dynamicCountdownTitle").innerText = siteConfig.countdownTitle;
+            renderEditions();
+            renderConsoles();
+        }
+
+        function renderEditions() {
+            const grid = document.getElementById("gameEditionsGrid");
+            grid.innerHTML = "";
+
+            siteConfig.editions.forEach(ed => {
+                const ownedGame = currentUser && currentUser.library.find(item => item.id === ed.id);
+                const card = document.createElement("div");
+                card.className = "card" + (ed.featured ? " featured" : "");
+
+                const perksHtml = ed.perks.map(p => `<li>✓ ${p}</li>`).join("");
+
+                card.innerHTML = `
+                    <div>
+                        <h3>${ed.title}</h3>
+                        <div class="price">$${Number(ed.price).toFixed(2)}</div>
+                        <ul>${perksHtml}</ul>
+                    </div>
+                    <button class="buy-btn ${ownedGame ? "owned" : ""}" onclick="buyEdition('${ed.id}')">
+                        ${ownedGame ? "✓ KÜTÜPHANEDE" : `SATIN AL ($${Number(ed.price).toFixed(2)})`}
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function renderConsoles() {
+            const grid = document.getElementById("consolesGrid");
+            grid.innerHTML = "";
+
+            siteConfig.consoles.forEach(con => {
+                const card = document.createElement("div");
+                card.className = "card console-card";
+                card.innerHTML = `
+                    <div>
+                        <h3>${con.title}</h3>
+                        <div class="price">$${Number(con.price).toFixed(2)}</div>
+                        <ul>
+                            <li>✓ ${con.spec}</li>
+                            <li>✓ Resmi Distribütör Garantisi</li>
+                            <li>✓ Grand Real City Auto 2 Uyumlu</li>
+                        </ul>
+                    </div>
+                    <button class="buy-btn" onclick="buyConsole('${con.id}')">KONSOLU AL ($${Number(con.price).toFixed(2)})</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function buyEdition(editionId) {
+            const statusMsg = document.getElementById("shopStatusMsg");
+            if (!currentUser) {
+                openModal("loginModal");
+                return;
+            }
+
+            const ed = siteConfig.editions.find(item => item.id === editionId);
+            if (!ed) return;
+
+            const existingGame = currentUser.library.find(item => item.id === ed.id);
+            if (existingGame) {
+                statusMsg.style.color = "#00f3ff";
+                statusMsg.innerHTML = `ℹ️ Bu sürüm zaten Kütüphanende! Kodun: <strong style="color:#ffbe0b;">${existingGame.code}</strong>`;
+                return;
+            }
+
+            if (currentUser.balance < ed.price) {
+                statusMsg.style.color = "#ff007f";
+                statusMsg.innerText = `❌ Yetersiz bakiye! ${ed.title} için $${Number(ed.price).toFixed(2)} gerekiyor.`;
+                return;
+            }
+
+            const newCode = generateActivationCode();
+            currentUser.balance -= Number(ed.price);
+            currentUser.library.push({
+                id: ed.id,
+                title: ed.title,
+                code: newCode,
+                isConsole: false
+            });
+
+            saveUser();
+            updateWalletUI();
+            renderLibrary();
+
+            statusMsg.style.color = "#00ff66";
+            statusMsg.innerHTML = `🎉 SATIN ALINDI! <strong>${ed.title}</strong> Kütüphanene eklendi.<br>Özel İndirme Kodun: <span style="color:#ffbe0b; font-family:'Orbitron'; font-size:20px;">${newCode}</span>`;
+        }
+
+        function buyConsole(consoleId) {
+            const msg = document.getElementById("consoleStatusMsg");
+            if (!currentUser) {
+                openModal("loginModal");
+                return;
+            }
+
+            const con = siteConfig.consoles.find(item => item.id === consoleId);
+            if (!con) return;
+
+            if (currentUser.balance < con.price) {
+                msg.style.color = "#ff007f";
+                msg.innerText = `❌ Yetersiz bakiye! ${con.title} için $${Number(con.price).toFixed(2)} gerekiyor.`;
+                return;
+            }
+
+            currentUser.balance -= Number(con.price);
+            currentUser.library.push({
+                id: con.id + "_" + Date.now(),
+                title: "🕹️ " + con.title,
+                code: "KONSOL-SIPARIS",
+                isConsole: true
+            });
+
+            saveUser();
+            updateWalletUI();
+            renderLibrary();
+
+            msg.style.color = "#00ff66";
+            msg.innerText = `🎉 ${con.title} ($${Number(con.price).toFixed(2)}) satın alındı ve sol taraftaki Kütüphanene eklendi!`;
+        }
+
+        // ================= KÜTÜPHANE =================
         function renderLibrary() {
             const listEl = document.getElementById("libraryList");
             if (!currentUser || !currentUser.library || currentUser.library.length === 0) {
                 listEl.innerHTML = `
                     <div class="library-empty">
-                        Kütüphanende henüz oyun yok.<br><br>
-                        Mağazadan oyunu satın aldığında özel aktivasyon kodun burada görünecek!
+                        Kütüphanende henüz oyun veya konsol yok.<br><br>
+                        Mağazadan satın aldığında özel kodun veya konsolun burada görünecek!
                     </div>
                 `;
                 return;
             }
 
             listEl.innerHTML = "";
-            currentUser.library.forEach(game => {
+            currentUser.library.forEach(item => {
                 const card = document.createElement("div");
-                card.className = "lib-game-card" + (game.id === "deluxe" ? " deluxe" : "");
-                card.innerHTML = `
-                    <div class="lib-game-title">${game.title}</div>
-                    <div class="lib-game-badge">✓ SATIN ALINDI</div>
-                    <div class="lib-code-box">
-                        <small>AKTİVASYON KODUN:</small>
-                        <strong>${game.code}</strong>
-                    </div>
-                    <button class="lib-use-btn" onclick="autoFillCode('${game.code}')">KODU KULLAN & İNDİR</button>
-                `;
+                card.className = "lib-game-card" + (item.id.includes("deluxe") ? " deluxe" : "");
+
+                if (item.isConsole) {
+                    card.innerHTML = `
+                        <div class="lib-game-title">${item.title}</div>
+                        <div class="lib-game-badge">✓ SİPARİŞ ONAYLANDI</div>
+                        <div class="lib-code-box">
+                            <small>DURUM:</small>
+                            <strong>TESLİMAT HAZIR</strong>
+                        </div>
+                    `;
+                } else {
+                    card.innerHTML = `
+                        <div class="lib-game-title">${item.title}</div>
+                        <div class="lib-game-badge">✓ SATIN ALINDI</div>
+                        <div class="lib-code-box">
+                            <small>AKTİVASYON KODUN:</small>
+                            <strong>${item.code}</strong>
+                        </div>
+                        <button class="lib-use-btn" onclick="autoFillCode('${item.code}')">KODU KULLAN & İNDİR</button>
+                    `;
+                }
                 listEl.appendChild(card);
             });
         }
 
-        // Kütüphanedeki "Kodu Kullan & İndir" butonuna basınca otomatik aşağı kaydırır ve kodu yazar
         function autoFillCode(code) {
             const input = document.getElementById("promoCodeInput");
             input.value = code;
@@ -1186,12 +1457,24 @@
             redeemGameCode();
         }
 
+        // ================= BAKİYE & ADMIN İŞLEMLERİ =================
         function openModal(id) {
             document.getElementById(id).style.display = "flex";
         }
 
         function closeModal(id) {
             document.getElementById(id).style.display = "none";
+        }
+
+        function openAdminModal() {
+            if (!currentUser || !currentUser.isAdmin) return;
+            document.getElementById("adminAnnouncementInput").value = siteConfig.announcement;
+            document.getElementById("adminCountdownLabel").value = siteConfig.countdownTitle;
+            const dtParts = siteConfig.targetDateISO.split("T");
+            document.getElementById("adminDateInput").value = dtParts[0] || "2026-12-31";
+            document.getElementById("adminTimeInput").value = (dtParts[1] || "00:00:00").slice(0, 8);
+            document.getElementById("adminMsg").innerText = "";
+            openModal("adminModal");
         }
 
         function setDepositAmount(val) {
@@ -1225,19 +1508,14 @@
         function adminAddMoney() {
             if (!currentUser || !currentUser.isAdmin) return;
             const amount = parseFloat(document.getElementById("adminDollarInput").value);
-            const msg = document.getElementById("adminMsg");
-
             if (isNaN(amount) || amount <= 0) {
-                msg.style.color = "#ffbe0b";
-                msg.innerText = "⚠️ Eklenecek dolar miktarını yazın!";
+                document.getElementById("adminMsg").innerText = "⚠️ Dolar tutarı girin!";
                 return;
             }
-
             currentUser.balance += amount;
             saveUser();
             updateWalletUI();
-            msg.style.color = "#00ff66";
-            msg.innerText = `👑 Hesabına $${amount.toLocaleString('en-US', {minimumFractionDigits: 2})} eklendi!`;
+            document.getElementById("adminMsg").innerText = `👑 $${amount.toFixed(2)} bakiyene eklendi!`;
             document.getElementById("adminDollarInput").value = "";
         }
 
@@ -1251,45 +1529,106 @@
             document.getElementById("adminMsg").innerText = "🔄 Bakiye ve kütüphane sıfırlandı.";
         }
 
-        // Oyun Satın Alma ve Kod Üretme
-        function buyEdition(editionKey, price, title) {
-            const statusMsg = document.getElementById("shopStatusMsg");
-
-            if (!currentUser) {
-                openModal("loginModal");
-                return;
-            }
-
-            const existingGame = currentUser.library.find(item => item.id === editionKey);
-            if (existingGame) {
-                statusMsg.style.color = "#00f3ff";
-                statusMsg.innerHTML = `ℹ️ Bu sürüm zaten Kütüphanende! Kodun: <strong style="color:#ffbe0b;">${existingGame.code}</strong>`;
-                return;
-            }
-
-            if (currentUser.balance < price) {
-                statusMsg.style.color = "#ff007f";
-                statusMsg.innerText = `❌ Yetersiz bakiye! ${title} için $${price} gerekiyor. Üst menüden "+ BAKİYE" butonuna basarak yükleme yapabilirsiniz.`;
-                return;
-            }
-
-            const newCode = generateActivationCode();
-            currentUser.balance -= price;
-            currentUser.library.push({
-                id: editionKey,
-                title: title,
-                code: newCode
-            });
-
-            saveUser();
-            updateWalletUI();
-            renderLibrary();
-
-            statusMsg.style.color = "#00ff66";
-            statusMsg.innerHTML = `🎉 SATIN ALINDI! Oyun sol taraftaki <strong>Kütüphanem</strong> bölümüne eklendi.<br>Özel İndirme Kodun: <span style="color:#ffbe0b; font-family:'Orbitron'; font-size:20px;">${newCode}</span>`;
+        function adminPublishAnnouncement() {
+            if (!currentUser || !currentUser.isAdmin) return;
+            const text = document.getElementById("adminAnnouncementInput").value.trim();
+            if (!text) return;
+            siteConfig.announcement = text;
+            saveSiteConfig();
+            applySiteConfigUI();
+            document.getElementById("adminMsg").innerText = "📢 Site anonsu güncellendi!";
         }
 
-        initUserSystem();
+        function adminUpdateCountdown() {
+            if (!currentUser || !currentUser.isAdmin) return;
+            const title = document.getElementById("adminCountdownLabel").value.trim();
+            const dateVal = document.getElementById("adminDateInput").value;
+            const timeVal = document.getElementById("adminTimeInput").value || "00:00:00";
+
+            if (!dateVal) {
+                document.getElementById("adminMsg").innerText = "⚠️ Tarih seçmelisin!";
+                return;
+            }
+
+            const formattedTime = timeVal.length === 5 ? timeVal + ":00" : timeVal;
+            siteConfig.targetDateISO = `${dateVal}T${formattedTime}`;
+            if (title) {
+                siteConfig.countdownTitle = title;
+            }
+            saveSiteConfig();
+            applySiteConfigUI();
+            document.getElementById("adminMsg").innerText = "⏰ Geri sayım tarihi ve saati güncellendi!";
+        }
+
+        function adminAddEdition() {
+            if (!currentUser || !currentUser.isAdmin) return;
+            const name = document.getElementById("newEditionName").value.trim().toUpperCase();
+            const price = parseFloat(document.getElementById("newEditionPrice").value);
+            const perksRaw = document.getElementById("newEditionPerks").value.trim();
+
+            if (!name || isNaN(price) || price < 0) {
+                document.getElementById("adminMsg").innerText = "⚠️ Versiyon adı ve geçerli fiyat girin!";
+                return;
+            }
+
+            const perks = perksRaw
+                ? perksRaw.split(",").map(s => s.trim()).filter(Boolean)
+                : ["Özel Oyun Versiyonu", "Aktivasyon Kodu"];
+
+            siteConfig.editions.push({
+                id: "custom_ed_" + Date.now(),
+                title: name,
+                price: price,
+                featured: false,
+                perks: perks
+            });
+
+            saveSiteConfig();
+            renderEditions();
+            document.getElementById("newEditionName").value = "";
+            document.getElementById("newEditionPrice").value = "";
+            document.getElementById("newEditionPerks").value = "";
+            document.getElementById("adminMsg").innerText = `🎮 "${name}" versiyonu mağazaya eklendi!`;
+        }
+
+        function adminAddConsole() {
+            if (!currentUser || !currentUser.isAdmin) return;
+            const name = document.getElementById("newConsoleName").value.trim();
+            const price = parseFloat(document.getElementById("newConsolePrice").value);
+            const spec = document.getElementById("newConsoleSpec").value.trim() || "Yeni Nesil Oyun Konsolu";
+
+            if (!name || isNaN(price) || price < 0) {
+                document.getElementById("adminMsg").innerText = "⚠️ Konsol adı ve geçerli fiyat girin!";
+                return;
+            }
+
+            siteConfig.consoles.push({
+                id: "custom_con_" + Date.now(),
+                title: name,
+                price: price,
+                spec: spec
+            });
+
+            saveSiteConfig();
+            renderConsoles();
+            document.getElementById("newConsoleName").value = "";
+            document.getElementById("newConsolePrice").value = "";
+            document.getElementById("newConsoleSpec").value = "";
+            document.getElementById("adminMsg").innerText = `🕹️ "${name}" konsol mağazasına eklendi!`;
+        }
+
+        function adminChangePassword() {
+            if (!currentUser || !currentUser.isAdmin) return;
+            const newPass = document.getElementById("newAdminPassInput").value.trim();
+            if (!newPass) {
+                document.getElementById("adminMsg").innerText = "⚠️ Yeni şifre yazmalısın!";
+                return;
+            }
+            siteConfig.adminPassword = newPass;
+            saveSiteConfig();
+            document.getElementById("newAdminPassInput").value = "";
+            document.getElementById("adminMsg").innerText = "🔐 Admin şifren başarıyla değiştirildi!";
+        }
 
         // ================= KOD ONAYLAMA & İNDİRME =================
         function redeemGameCode() {
@@ -1303,7 +1642,7 @@
                 return;
             }
 
-            const validUserGame = currentUser && currentUser.library.find(g => g.code === input);
+            const validUserGame = currentUser && currentUser.library.find(g => !g.isConsole && g.code === input);
 
             if (validUserGame) {
                 isCodeVerified = true;
@@ -1337,7 +1676,7 @@
             container.style.display = "block";
 
             let currentPercent = 0;
-            const totalDuration = 12; // 12 saniyede hızlıca tamamlanır ve mesajı gösterir
+            const totalDuration = 12;
             let elapsed = 0;
 
             const interval = setInterval(() => {
@@ -1364,7 +1703,7 @@
             }, 1000);
         }
 
-        // ================= MÜZİK VE 31 ARALIK GERİ SAYIMI =================
+        // ================= MÜZİK & SAYAÇ =================
         let isMusicPlaying = true;
         function toggleMusic() {
             const iframe = document.querySelector('iframe');
@@ -1375,21 +1714,19 @@
                 btn.style.background = "#333";
                 isMusicPlaying = false;
             } else {
-                iframe.src = "https://youtu.be/GsLp0CAw-7M?si=Wm4GMDiLhKxXRMU-";
+                iframe.src = "https://www.youtube.com/embed/K7f_7eXBdOI?autoplay=1&loop=1&playlist=K7f_7eXBdOI";
                 btn.innerHTML = "🎵 MÜZİK: AÇIK";
                 btn.style.background = "linear-gradient(45deg, #00f3ff, #8338ec)";
                 isMusicPlaying = true;
             }
         }
 
-        // 31 Aralık 2026 Hedef Tarihi
-        const releaseDate = new Date("December 31, 2026 00:00:00").getTime();
-
         setInterval(() => {
             const now = new Date().getTime();
-            const releaseDiff = releaseDate - now;
+            const targetTime = new Date(siteConfig.targetDateISO).getTime();
+            const releaseDiff = targetTime - now;
 
-            if (releaseDiff > 0) {
+            if (!isNaN(targetTime) && releaseDiff > 0) {
                 const days = Math.floor(releaseDiff / (1000 * 60 * 60 * 24));
                 const hours = Math.floor((releaseDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
                 const minutes = Math.floor((releaseDiff % (1000 * 60 * 60)) / (1000 * 60));
@@ -1403,6 +1740,8 @@
                 document.getElementById("releaseCountdown").innerHTML = "<div style='color:#00ff66; font-family:Orbitron; font-size:24px; font-weight:900;'>OYUN YAYINDA!</div>";
             }
         }, 1000);
+
+        initApp();
     </script>
 </body>
 </html>
