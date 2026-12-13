@@ -19,9 +19,149 @@
             font-family: 'Rajdhani', sans-serif;
             min-height: 100vh;
             overflow-x: hidden;
+            padding-left: 280px; /* Sol Kütüphane alanı için boşluk */
+            transition: padding-left 0.3s ease;
         }
 
-        /* Oturum Açma Modalı (İlk Giriş Ekranı) */
+        /* ================= SOL KÜTÜPHANE PANELİ ================= */
+        .library-sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background: rgba(10, 3, 20, 0.96);
+            border-right: 2px solid rgba(0, 243, 255, 0.35);
+            box-shadow: 5px 0 30px rgba(0, 243, 255, 0.15);
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            padding: 22px 18px;
+            backdrop-filter: blur(12px);
+        }
+
+        .library-header {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            font-weight: 900;
+            color: #00f3ff;
+            letter-spacing: 2px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 0, 127, 0.4);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .library-list {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .library-empty {
+            color: #8d7ba8;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 30px;
+            line-height: 1.5;
+            padding: 15px;
+            border: 1px dashed rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+        }
+
+        .lib-game-card {
+            background: rgba(22, 8, 44, 0.9);
+            border: 1px solid #ff007f;
+            border-radius: 12px;
+            padding: 14px;
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.2);
+        }
+
+        .lib-game-card.deluxe {
+            border-color: #ffbe0b;
+            box-shadow: 0 0 15px rgba(255, 190, 11, 0.25);
+        }
+
+        .lib-game-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 13px;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .lib-game-badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: rgba(0, 255, 102, 0.15);
+            color: #00ff66;
+            border: 1px solid #00ff66;
+            margin-bottom: 10px;
+        }
+
+        .lib-code-box {
+            background: rgba(6, 2, 12, 0.95);
+            border: 1px dashed #00f3ff;
+            border-radius: 8px;
+            padding: 8px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .lib-code-box small {
+            display: block;
+            font-size: 10px;
+            color: #b8a9d6;
+            margin-bottom: 2px;
+        }
+
+        .lib-code-box strong {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            color: #00f3ff;
+            letter-spacing: 2px;
+        }
+
+        .lib-use-btn {
+            width: 100%;
+            padding: 8px;
+            border-radius: 8px;
+            border: none;
+            background: linear-gradient(90deg, #00f3ff, #8338ec);
+            color: #ffffff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .lib-use-btn:hover {
+            box-shadow: 0 0 12px rgba(0, 243, 255, 0.8);
+        }
+
+        /* Mobil Ekran Uyumluluğu */
+        @media (max-width: 900px) {
+            body {
+                padding-left: 0;
+            }
+            .library-sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 2px solid rgba(0, 243, 255, 0.35);
+            }
+        }
+
+        /* ================= MODALLAR (GİRİŞ / BAKİYE / ADMIN) ================= */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -126,12 +266,12 @@
             cursor: pointer;
         }
 
-        /* Üst Menü */
+        /* ================= ÜST MENÜ ================= */
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 18px 6%;
+            padding: 18px 5%;
             background: rgba(9, 3, 18, 0.92);
             border-bottom: 1px solid rgba(255, 0, 127, 0.25);
             position: sticky;
@@ -144,7 +284,7 @@
 
         .logo {
             font-family: 'Orbitron', sans-serif;
-            font-size: 20px;
+            font-size: 19px;
             font-weight: 900;
             letter-spacing: 2px;
             background: linear-gradient(90deg, #00f3ff, #ff007f);
@@ -156,7 +296,7 @@
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 16px;
+            gap: 14px;
         }
 
         nav a {
@@ -173,20 +313,20 @@
             text-shadow: 0 0 10px #00f3ff;
         }
 
-        /* Kullanıcı & Bakiye Çubuğu */
         .user-wallet-bar {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             background: rgba(18, 6, 36, 0.9);
             border: 1px solid #00f3ff;
-            padding: 6px 14px;
+            padding: 6px 12px;
             border-radius: 50px;
+            flex-wrap: wrap;
         }
 
         .user-name-tag {
             font-family: 'Orbitron', sans-serif;
-            font-size: 12px;
+            font-size: 11px;
             color: #ffffff;
             font-weight: 700;
         }
@@ -202,10 +342,10 @@
             background: linear-gradient(90deg, #00f3ff, #8338ec);
             border: none;
             color: #fff;
-            padding: 5px 11px;
+            padding: 5px 10px;
             border-radius: 20px;
             font-family: 'Orbitron', sans-serif;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 700;
             cursor: pointer;
         }
@@ -214,10 +354,10 @@
             background: linear-gradient(90deg, #ffbe0b, #ff6b00);
             border: none;
             color: #040108;
-            padding: 6px 12px;
+            padding: 5px 10px;
             border-radius: 20px;
             font-family: 'Orbitron', sans-serif;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 900;
             cursor: pointer;
             display: none;
@@ -228,17 +368,17 @@
             background: rgba(255, 0, 127, 0.25);
             border: 1px solid #ff007f;
             color: #ff66b2;
-            padding: 5px 10px;
+            padding: 4px 9px;
             border-radius: 20px;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 700;
             cursor: pointer;
         }
 
-        /* Ana Hero Alanı */
+        /* ================= HERO & SAYAÇLAR ================= */
         .hero {
             text-align: center;
-            padding: 60px 20px 40px;
+            padding: 55px 20px 35px;
             position: relative;
         }
 
@@ -273,7 +413,7 @@
 
         h1 {
             font-family: 'Orbitron', sans-serif;
-            font-size: clamp(28px, 4.5vw, 50px);
+            font-size: clamp(26px, 4vw, 46px);
             font-weight: 900;
             line-height: 1.15;
             margin-bottom: 12px;
@@ -291,7 +431,6 @@
             z-index: 1;
         }
 
-        /* Geri Sayım Alanları */
         .countdown-container {
             margin-bottom: 30px;
             position: relative;
@@ -300,176 +439,123 @@
 
         .countdown-title {
             font-family: 'Orbitron', sans-serif;
-            font-size: 13px;
+            font-size: 14px;
             letter-spacing: 2px;
-            margin-bottom: 10px;
-        }
-
-        .countdown-title a {
+            margin-bottom: 12px;
             color: #ffbe0b;
-            text-decoration: none;
-            transition: 0.3s;
-        }
-
-        .countdown-title a:hover {
-            color: #00f3ff;
-            text-shadow: 0 0 10px #00f3ff;
         }
 
         .countdown {
             display: flex;
             justify-content: center;
-            gap: 10px;
+            gap: 14px;
             flex-wrap: wrap;
         }
 
         .time-box {
-            background: rgba(18, 6, 36, 0.85);
+            background: rgba(18, 6, 36, 0.9);
             border: 2px solid #ff007f;
-            border-radius: 10px;
-            min-width: 78px;
-            padding: 12px 6px;
-            box-shadow: 0 0 15px rgba(255, 0, 127, 0.35);
+            border-radius: 12px;
+            min-width: 95px;
+            padding: 16px 10px;
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.4);
         }
 
         .time-box span {
             display: block;
             font-family: 'Orbitron', sans-serif;
-            font-size: 22px;
+            font-size: 32px;
             font-weight: 900;
             color: #00f3ff;
-            text-shadow: 0 0 10px rgba(0, 243, 255, 0.8);
+            text-shadow: 0 0 12px rgba(0, 243, 255, 0.8);
         }
 
         .time-box small {
             display: block;
-            margin-top: 3px;
-            font-size: 9px;
+            margin-top: 4px;
+            font-size: 11px;
             letter-spacing: 1px;
             color: #ff66b2;
             font-weight: 700;
         }
 
-        /* Genel Bölüm Stilleri */
+        /* ================= BÖLÜMLER ================= */
         .section-container {
-            padding: 50px 8%;
-            max-width: 1200px;
+            padding: 45px 6%;
+            max-width: 1150px;
             margin: 0 auto;
         }
 
         .section-title {
             text-align: center;
             font-family: 'Orbitron', sans-serif;
-            font-size: 28px;
+            font-size: 26px;
             font-weight: 900;
             color: #00f3ff;
             text-shadow: 0 0 18px rgba(0, 243, 255, 0.6);
-            margin-bottom: 35px;
+            margin-bottom: 30px;
             letter-spacing: 2px;
         }
 
-        /* Karakterler Vitrini */
-        .characters-grid {
+        .characters-grid, .features-grid, .specs-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-            margin-bottom: 50px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+            margin-bottom: 40px;
         }
 
-        .char-card {
+        .char-card, .feature-box, .spec-card {
             background: rgba(17, 7, 34, 0.9);
-            border: 1px solid rgba(255, 0, 127, 0.4);
-            border-radius: 16px;
-            padding: 25px;
+            border: 1px solid rgba(255, 0, 127, 0.35);
+            border-radius: 14px;
+            padding: 22px;
             text-align: center;
-            box-shadow: 0 0 20px rgba(255, 0, 127, 0.2);
         }
 
-        .char-card h3 {
+        .char-card h3, .spec-card h3 {
             font-family: 'Orbitron', sans-serif;
-            font-size: 22px;
+            font-size: 19px;
             color: #ffbe0b;
             margin-bottom: 10px;
-        }
-
-        .char-card p {
-            color: #cbbbe8;
-            font-size: 15px;
-            line-height: 1.6;
-        }
-
-        /* Oyun Özellikleri */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
-            margin-bottom: 50px;
-        }
-
-        .feature-box {
-            background: rgba(15, 5, 30, 0.8);
-            border: 1px solid rgba(0, 243, 255, 0.25);
-            border-radius: 12px;
-            padding: 24px;
-            text-align: center;
         }
 
         .feature-box h4 {
             font-family: 'Orbitron', sans-serif;
-            font-size: 18px;
+            font-size: 17px;
             color: #00f3ff;
             margin-bottom: 10px;
         }
 
-        .feature-box p {
-            color: #b8a9d6;
+        .char-card p, .feature-box p {
+            color: #cbbbe8;
             font-size: 14px;
             line-height: 1.5;
         }
 
-        /* Sistem Gereksinimleri */
-        .specs-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-            margin-bottom: 50px;
-        }
-
         .spec-card {
-            background: rgba(12, 4, 24, 0.9);
-            border: 1px solid rgba(255, 190, 11, 0.4);
-            border-radius: 14px;
-            padding: 25px;
-        }
-
-        .spec-card h3 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 18px;
-            color: #ffbe0b;
-            margin-bottom: 15px;
-            border-bottom: 1px solid rgba(255, 190, 11, 0.2);
-            padding-bottom: 8px;
+            text-align: left;
+            border-color: rgba(255, 190, 11, 0.4);
         }
 
         .spec-card ul {
             list-style: none;
             color: #d0c4e8;
-            font-size: 15px;
-            line-height: 2;
+            font-size: 14px;
+            line-height: 1.9;
         }
 
-        /* Mağaza Bölümü (Dolar ile Satış) */
+        /* ================= MAĞAZA ================= */
         .cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
         }
 
         .card {
             background: rgba(17, 7, 34, 0.92);
             border: 1px solid rgba(0, 243, 255, 0.3);
             border-radius: 16px;
-            padding: 30px 24px;
+            padding: 28px 22px;
             text-align: center;
         }
 
@@ -480,8 +566,8 @@
 
         .card h3 {
             font-family: 'Orbitron', sans-serif;
-            font-size: 22px;
-            margin-bottom: 12px;
+            font-size: 21px;
+            margin-bottom: 10px;
             color: #ffffff;
         }
 
@@ -490,18 +576,18 @@
             font-size: 32px;
             font-weight: 900;
             color: #00ff66;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
             text-shadow: 0 0 12px rgba(0, 255, 102, 0.4);
         }
 
         .card ul {
             list-style: none;
             color: #cbbbe8;
-            margin-bottom: 26px;
-            line-height: 2;
-            font-size: 16px;
+            margin-bottom: 24px;
+            line-height: 1.9;
+            font-size: 15px;
             text-align: left;
-            padding-left: 15px;
+            padding-left: 12px;
         }
 
         .buy-btn {
@@ -513,8 +599,7 @@
             color: #ffffff;
             font-family: 'Orbitron', sans-serif;
             font-weight: 700;
-            font-size: 14px;
-            text-decoration: none;
+            font-size: 13px;
             letter-spacing: 1px;
             transition: 0.3s;
             border: none;
@@ -531,20 +616,18 @@
             font-weight: 900;
         }
 
-        /* Yan Yana: Kod Kullan & Fake İndirme Merkezi */
+        /* ================= KOD & İNDİRME MERKEZİ ================= */
         .interactive-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 25px;
-            max-width: 1200px;
-            margin: 0 auto;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
         }
 
         .panel-box {
             background: rgba(17, 7, 34, 0.95);
             border: 2px solid #00f3ff;
             border-radius: 18px;
-            padding: 35px 25px;
+            padding: 32px 24px;
             text-align: center;
             box-shadow: 0 0 30px rgba(0, 243, 255, 0.2);
         }
@@ -556,9 +639,9 @@
 
         .panel-box p {
             color: #cbbbe8;
-            font-size: 15px;
-            margin-bottom: 20px;
-            min-height: 44px;
+            font-size: 14px;
+            margin-bottom: 18px;
+            min-height: 40px;
         }
 
         .redeem-input-group {
@@ -570,29 +653,29 @@
 
         .redeem-input {
             flex: 1;
-            min-width: 180px;
-            padding: 14px 18px;
+            min-width: 170px;
+            padding: 13px 15px;
             border-radius: 10px;
             border: 2px solid #ff007f;
             background: rgba(9, 3, 18, 0.9);
             color: #00f3ff;
             font-family: 'Orbitron', sans-serif;
-            font-size: 18px;
+            font-size: 15px;
             font-weight: 700;
             text-align: center;
-            letter-spacing: 3px;
+            letter-spacing: 2px;
             text-transform: uppercase;
             outline: none;
         }
 
         .action-btn {
-            padding: 14px 24px;
+            padding: 13px 22px;
             border-radius: 10px;
             background: linear-gradient(90deg, #00f3ff, #8338ec);
             color: #ffffff;
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
-            font-size: 13px;
+            font-size: 12px;
             letter-spacing: 1px;
             border: none;
             cursor: pointer;
@@ -608,16 +691,24 @@
             background: linear-gradient(90deg, #ff007f, #8338ec);
         }
 
-        #redeemResult {
-            margin-top: 15px;
-            font-size: 15px;
-            font-weight: 700;
-            min-height: 24px;
+        .download-action-btn:disabled {
+            background: #2a1d3d;
+            color: #7c6b9e;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
         }
 
-        /* Fake İndirme İlerleme Barı */
+        #redeemResult {
+            margin-top: 14px;
+            font-size: 14px;
+            font-weight: 700;
+            min-height: 22px;
+        }
+
+        /* İndirme İlerleme Barı */
         .progress-container {
-            margin-top: 20px;
+            margin-top: 18px;
             display: none;
             text-align: left;
         }
@@ -656,36 +747,24 @@
             margin-top: 8px;
         }
 
-        /* Online Modu Özel Alt Bölüm */
-        .online-section {
-            text-align: center;
-            padding: 60px 8% 110px;
-            background: linear-gradient(180deg, transparent, rgba(0, 243, 255, 0.06));
-            border-top: 1px solid rgba(0, 243, 255, 0.2);
-            margin-top: 40px;
-        }
-
-        .online-badge {
-            display: inline-block;
-            border: 1px solid #00ff66;
+        .release-notice-banner {
+            margin-top: 15px;
+            padding: 14px;
+            border-radius: 10px;
+            background: rgba(0, 255, 102, 0.15);
+            border: 2px solid #00ff66;
             color: #00ff66;
-            padding: 5px 16px;
-            border-radius: 50px;
             font-family: 'Orbitron', sans-serif;
-            font-size: 11px;
-            letter-spacing: 2px;
-            margin-bottom: 12px;
-            box-shadow: 0 0 12px rgba(0, 255, 102, 0.3);
-        }
-
-        .online-box {
-            border-color: #00f3ff !important;
-            box-shadow: 0 0 15px rgba(0, 243, 255, 0.35) !important;
+            font-size: 15px;
+            font-weight: 900;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(0, 255, 102, 0.5);
+            display: none;
         }
 
         footer {
             text-align: center;
-            padding: 25px;
+            padding: 25px 25px 90px;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
             color: #7c6b9e;
             font-size: 14px;
@@ -694,11 +773,24 @@
 </head>
 <body>
 
-    <!-- 1. OTURUM AÇMA EKRANI (Siteye İlk Girenler İçin) -->
+    <!-- ================= SOL KÜTÜPHANE PANELİ ================= -->
+    <aside class="library-sidebar">
+        <div class="library-header">
+            <span>🎮</span> KÜTÜPHANEM
+        </div>
+        <div id="libraryList" class="library-list">
+            <div class="library-empty">
+                Kütüphanende henüz oyun yok.<br><br>
+                Mağazadan oyunu satın aldığında özel aktivasyon kodun burada görünecek!
+            </div>
+        </div>
+    </aside>
+
+    <!-- 1. OTURUM AÇMA EKRANI -->
     <div id="loginModal" class="modal-overlay">
         <div class="modal-box">
             <h2>CYBERNORTH PORTAL</h2>
-            <p>Mağazaya erişmek ve bakiye kullanmak için oturum açın.</p>
+            <p>Mağazaya ve Kütüphaneye erişmek için oturum açın.</p>
             <input type="text" id="loginUsername" class="modal-input" placeholder="Kullanıcı Adı (Örn: Oyuncu123)">
             <input type="password" id="loginPassword" class="modal-input" placeholder="Şifre (Admin için: 2026)">
             <button onclick="handleLogin()" class="modal-btn">GİRİŞ YAP</button>
@@ -709,7 +801,7 @@
         </div>
     </div>
 
-    <!-- 2. BAKİYE EKLEME PENCERESİ (Normal Kullanıcı Maksimum $250) -->
+    <!-- 2. BAKİYE EKLEME PENCERESİ (Maksimum $250) -->
     <div id="walletModal" class="modal-overlay" style="display: none;">
         <div class="modal-box">
             <button class="close-modal" onclick="closeModal('walletModal')">&times;</button>
@@ -726,7 +818,7 @@
         </div>
     </div>
 
-    <!-- 3. ADMIN PANELİ (Sadece Mustafa / Admin Girişinde Görünür - Limitsiz Dolar) -->
+    <!-- 3. ADMIN PANELİ (Sadece Mustafa / Admin Girişinde) -->
     <div id="adminModal" class="modal-overlay" style="display: none;">
         <div class="modal-box admin-theme">
             <button class="close-modal" onclick="closeModal('adminModal')">&times;</button>
@@ -734,7 +826,7 @@
             <p>Hoş geldin <strong>Mustafa</strong>! Buradan $250 sınırına takılmadan hesabına istediğin kadar dolar ekleyebilirsin.</p>
             <input type="number" id="adminDollarInput" class="modal-input" placeholder="Eklenecek Dolar Miktarı (Örn: 50000)">
             <button onclick="adminAddMoney()" class="modal-btn gold-btn" style="margin-bottom:10px;">SINIRSIZ DOLAR EKLE</button>
-            <button onclick="adminResetAccount()" class="modal-btn" style="background:#2b124c; font-size:12px;">BAKİYE & SATIN ALIMLARI SIFIRLA</button>
+            <button onclick="adminResetAccount()" class="modal-btn" style="background:#2b124c; font-size:12px;">BAKİYE & KÜTÜPHANEYİ SIFIRLA</button>
             <p id="adminMsg" style="color:#00ff66; margin-top:12px; margin-bottom:0; font-weight:700;"></p>
         </div>
     </div>
@@ -748,10 +840,8 @@
             <a href="#specs">SİSTEM</a>
             <a href="#shop">SHOP ($)</a>
             <a href="#interactive">KOD & İNDİR</a>
-            <a href="#online">ONLINE</a>
         </nav>
 
-        <!-- Kullanıcı & Bakiye Göstergesi -->
         <div class="user-wallet-bar">
             <span class="user-name-tag" id="displayUsername">Misafir</span>
             <span class="balance-tag" id="displayBalance">$0.00</span>
@@ -761,38 +851,17 @@
         </div>
     </header>
 
+    <!-- Ana Hero & 31 Aralık Geri Sayım Alanı -->
     <section class="hero" id="release">
         <div class="retro-sun"></div>
         <div class="badge">GRAND REAL CITY AUTO 2</div>
         <h1>ŞEHRİN KONTROLÜNÜ ELİNE AL</h1>
         <p class="subtitle">Neon ışıkların altında kuralları yeniden yazmaya hazır ol.</p>
 
-        <!-- 1. Geri Sayım: İlk Fragman -->
+        <!-- 31 ARALIK ÇIKIŞ SAYACI (GÜN, SAAT, DAKİKA, SANİYE) -->
         <div class="countdown-container">
-            <div class="countdown-title">
-                <a href="https://www.youtube.com/watch?v=B4pyXhO2hb8" target="_blank">İLK FRAGMANIN YAYINLANMASINA KALAN SÜRE (18:00) 🔗</a>
-            </div>
-            <div class="countdown" id="trailerCountdown">
-                <div class="time-box"><span id="t-minutes">00</span><small>DAKİKA</small></div>
-                <div class="time-box"><span id="t-seconds">00</span><small>SANİYE</small></div>
-            </div>
-        </div>
-
-        <!-- 2. Geri Sayım: Detaylı Oyun Bakışı -->
-        <div class="countdown-container">
-            <div class="countdown-title" style="color: #00f3ff;">GRAND REAL CITY AUTO 2 DETAYLI OYUN BAKIŞI (BUGÜN 18:20)</div>
-            <div class="countdown" id="overviewCountdown">
-                <div class="time-box"><span id="ov-minutes">00</span><small>DAKİKA</small></div>
-                <div class="time-box"><span id="ov-seconds">00</span><small>SANİYE</small></div>
-            </div>
-        </div>
-
-        <!-- 3. Geri Sayım: Oyun Çıkış Tarihi (15 Şubat 2027) -->
-        <div class="countdown-container">
-            <div class="countdown-title">OYUNUN ÇIKIŞ TARİHİNE (15 ŞUBAT) KALAN SÜRE</div>
+            <div class="countdown-title">OYUN 31 ARALIKTA YAYINDA — ÇIKIŞA KALAN SÜRE</div>
             <div class="countdown" id="releaseCountdown">
-                <div class="time-box"><span id="r-months">00</span><small>AY</small></div>
-                <div class="time-box"><span id="r-weeks">00</span><small>HAFTA</small></div>
                 <div class="time-box"><span id="r-days">00</span><small>GÜN</small></div>
                 <div class="time-box"><span id="r-hours">00</span><small>SAAT</small></div>
                 <div class="time-box"><span id="r-minutes">00</span><small>DAKİKA</small></div>
@@ -801,7 +870,7 @@
         </div>
     </section>
 
-    <!-- Karakterler Vitrini -->
+    <!-- Karakterler -->
     <section class="section-container" id="characters">
         <h2 class="section-title">KARAKTERLER</h2>
         <div class="characters-grid">
@@ -864,7 +933,7 @@
         </div>
     </section>
 
-    <!-- Mağaza Bölümü (DOLAR İLE SATIŞ) -->
+    <!-- Mağaza Bölümü -->
     <section class="section-container" id="shop">
         <h2 class="section-title">OFFICIAL GAME SHOP ($)</h2>
         <div class="cards">
@@ -872,47 +941,48 @@
                 <h3>NORMAL VERSION</h3>
                 <div class="price">$49.99</div>
                 <ul>
-                    <li>✓ Erken Satın Alma</li>
+                    <li>✓ Oyun Aktivasyon Kodu</li>
                     <li>✓ 3 Adet Ücretsiz Kostüm</li>
-                    <li>✓ Erken Erişim Avantajı</li>
+                    <li>✓ Erken Ön Yükleme Erişimi</li>
                 </ul>
-                <button id="btn-normal" onclick="buyEdition('normal', 49.99, 'Normal Version')" class="buy-btn">SATIN AL ($49.99)</button>
+                <button id="btn-normal" onclick="buyEdition('normal', 49.99, 'Grand Real City Auto 2 (Normal)')" class="buy-btn">SATIN AL ($49.99)</button>
             </div>
 
             <div class="card featured">
                 <h3>DELUXE VERSION</h3>
                 <div class="price">$79.99</div>
                 <ul>
-                    <li>✓ Erken Satın Alma</li>
-                    <li>✓ 5 Özel Araç</li>
-                    <li>✓ Özel Deniz Manzaralı Ev</li>
+                    <li>✓ Deluxe Aktivasyon Kodu</li>
+                    <li>✓ 5 Özel Araç & Deniz Manzaralı Ev</li>
                     <li>✓ VIP Kurucu Rozeti & Avantajlar</li>
                 </ul>
-                <button id="btn-deluxe" onclick="buyEdition('deluxe', 79.99, 'Deluxe Version')" class="buy-btn">SATIN AL ($79.99)</button>
+                <button id="btn-deluxe" onclick="buyEdition('deluxe', 79.99, 'Grand Real City Auto 2 (Deluxe)')" class="buy-btn">SATIN AL ($79.99)</button>
             </div>
         </div>
-        <p id="shopStatusMsg" style="text-align:center; margin-top:20px; font-size:16px; font-weight:700;"></p>
+        <div id="shopStatusMsg" style="text-align:center; margin-top:20px; font-size:16px; font-weight:700;"></div>
     </section>
 
-    <!-- Kod Kullan & Fake İndirme Merkezi -->
+    <!-- Kod Kullan & İndirme Merkezi -->
     <section class="section-container" id="interactive">
         <h2 class="section-title">OYUN ERİŞİM & İNDİRME MERKEZİ</h2>
         <div class="interactive-grid">
             
+            <!-- Sol Kutu: Kütüphanedeki Kodu Gir -->
             <div class="panel-box">
-                <h3 style="font-family:'Orbitron',sans-serif; color:#00f3ff; margin-bottom:15px; font-size:20px;">AKTİVASYON KODU</h3>
-                <p>Özel kodun varsa girerek oyunu etkinleştir ve indirmeyi başlat.</p>
+                <h3 style="font-family:'Orbitron',sans-serif; color:#00f3ff; margin-bottom:15px; font-size:19px;">1. AKTİVASYON KODUNU GİR</h3>
+                <p>Oyunu satın aldıktan sonra sol taraftaki <strong>Kütüphanem</strong> bölümünde oluşan kodu buraya gir.</p>
                 <div class="redeem-input-group">
-                    <input type="text" id="promoCodeInput" class="redeem-input" placeholder="K9M2X" maxlength="10">
+                    <input type="text" id="promoCodeInput" class="redeem-input" placeholder="GRCA2-XXXXX" maxlength="15">
                     <button onclick="redeemGameCode()" class="action-btn">ONAYLA</button>
                 </div>
                 <div id="redeemResult"></div>
             </div>
 
+            <!-- Sağ Kutu: Oyunu İndir -->
             <div class="panel-box download-panel">
-                <h3 style="font-family:'Orbitron',sans-serif; color:#ff007f; margin-bottom:15px; font-size:20px;">OYUNU İNDİR (250 GB)</h3>
-                <p id="downloadDesc">Ön yüklemeyi başlatmak için aşağıdaki butona tıkla (100 MB/s Hız).</p>
-                <button id="downloadBtn" onclick="startFakeDownload()" class="action-btn download-action-btn" style="width:100%;">ÖN YÜKLEMEYİ BAŞLAT</button>
+                <h3 style="font-family:'Orbitron',sans-serif; color:#ff007f; margin-bottom:15px; font-size:19px;">2. OYUNU İNDİR (250 GB)</h3>
+                <p id="downloadDesc">Önce sol kutudan aktivasyon kodunu onayla, ardından indirmeyi başlat.</p>
+                <button id="downloadBtn" onclick="startFakeDownload()" class="action-btn download-action-btn" style="width:100%;" disabled>🔒 ÖNCE KODU ONAYLA</button>
                 
                 <div class="progress-container" id="progressContainer">
                     <div class="progress-info">
@@ -924,26 +994,16 @@
                     </div>
                     <div class="download-stats">
                         <span id="sizeText">0 GB / 250 GB</span>
-                        <span id="timeText">Kalan: 10 dk</span>
+                        <span id="timeText">Hazırlanıyor...</span>
                     </div>
+                </div>
+
+                <!-- İndirme Bitince Çıkacak Yazı -->
+                <div id="releaseNoticeBanner" class="release-notice-banner">
+                    🎉 oyun 31 aralıkta yayında
                 </div>
             </div>
 
-        </div>
-    </section>
-
-    <!-- Online Modu Özel Alt Bölüm -->
-    <section class="online-section" id="online">
-        <div class="online-badge">MULTIPLAYER EXPANSION</div>
-        <h2 class="section-title" style="margin-bottom: 12px;">GRAND REAL CITY ONLINE</h2>
-        <p style="color: #b8a9d6; margin-bottom: 28px; font-size: 16px;">Arkadaşlarınla şehre hükmetmeye hazırlan. Çok oyunculu modun açılışına kalan süre (30 Haziran):</p>
-        
-        <div class="countdown" id="onlineCountdown">
-            <div class="time-box online-box"><span id="o-months">00</span><small>AY</small></div>
-            <div class="time-box online-box"><span id="o-days">00</span><small>GÜN</small></div>
-            <div class="time-box online-box"><span id="o-hours">00</span><small>SAAT</small></div>
-            <div class="time-box online-box"><span id="o-minutes">00</span><small>DAKİKA</small></div>
-            <div class="time-box online-box"><span id="o-seconds">00</span><small>SANİYE</small></div>
         </div>
     </section>
 
@@ -956,15 +1016,15 @@
 
     <button onclick="toggleMusic()" id="musicBtn" style="
         position: fixed;
-        bottom: 25px;
-        left: 25px;
+        bottom: 20px;
+        right: 195px;
         background: linear-gradient(45deg, #00f3ff, #8338ec);
         color: #ffffff;
-        padding: 12px 20px;
+        padding: 12px 18px;
         border-radius: 50px;
         font-family: sans-serif;
         font-weight: 900;
-        font-size: 13px;
+        font-size: 12px;
         z-index: 9999;
         cursor: pointer;
         border: 2px solid #ffffff;
@@ -972,28 +1032,39 @@
 
     <a href="https://discord.gg/DISCORD_DAVET_LINKIN" target="_blank" style="
         position: fixed;
-        bottom: 25px;
-        right: 25px;
+        bottom: 20px;
+        right: 20px;
         background: linear-gradient(45deg, #ff007f, #00f3ff);
         color: #ffffff;
-        padding: 14px 24px;
+        padding: 12px 20px;
         border-radius: 50px;
         font-family: sans-serif;
         font-weight: 900;
-        font-size: 14px;
+        font-size: 12px;
         z-index: 9999;
         text-decoration: none;
         border: 2px solid #ffffff;
     ">7/24 CANLI DESTEK</a>
 
     <script>
-        // ================= OTURUM, BAKİYE & ADMIN SİSTEMİ =================
-        let currentUser = JSON.parse(localStorage.getItem("cng_user")) || null;
+        // ================= OTURUM, KÜTÜPHANE, BAKİYE & ADMIN SİSTEMİ =================
+        let currentUser = JSON.parse(localStorage.getItem("cng_user_v2")) || null;
+        let isCodeVerified = false;
+
+        function generateActivationCode() {
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            let code = "GRCA2-";
+            for (let i = 0; i < 5; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return code;
+        }
 
         function initUserSystem() {
             if (currentUser && currentUser.username) {
                 document.getElementById("loginModal").style.display = "none";
                 updateWalletUI();
+                renderLibrary();
             } else {
                 document.getElementById("loginModal").style.display = "flex";
             }
@@ -1024,25 +1095,28 @@
                 username: usernameRaw,
                 isAdmin: isAdmin,
                 balance: 0,
-                owned: []
+                library: [] // { id, title, code }
             };
 
             saveUser();
             document.getElementById("loginModal").style.display = "none";
             updateWalletUI();
+            renderLibrary();
         }
 
         function logoutUser() {
-            localStorage.removeItem("cng_user");
+            localStorage.removeItem("cng_user_v2");
             currentUser = null;
+            isCodeVerified = false;
             document.getElementById("loginUsername").value = "";
             document.getElementById("loginPassword").value = "";
             document.getElementById("loginError").innerText = "";
             document.getElementById("loginModal").style.display = "flex";
+            renderLibrary();
         }
 
         function saveUser() {
-            localStorage.setItem("cng_user", JSON.stringify(currentUser));
+            localStorage.setItem("cng_user_v2", JSON.stringify(currentUser));
         }
 
         function updateWalletUI() {
@@ -1051,11 +1125,13 @@
             document.getElementById("displayBalance").innerText = "$" + currentUser.balance.toFixed(2);
             document.getElementById("adminPanelBtn").style.display = currentUser.isAdmin ? "inline-block" : "none";
 
-            // Satın alınan sürümleri güncelle
+            const hasNormal = currentUser.library.some(item => item.id === "normal");
+            const hasDeluxe = currentUser.library.some(item => item.id === "deluxe");
+
             const btnNormal = document.getElementById("btn-normal");
             const btnDeluxe = document.getElementById("btn-deluxe");
 
-            if (currentUser.owned.includes("normal")) {
+            if (hasNormal) {
                 btnNormal.innerText = "✓ KÜTÜPHANEDE";
                 btnNormal.classList.add("owned");
             } else {
@@ -1063,13 +1139,51 @@
                 btnNormal.classList.remove("owned");
             }
 
-            if (currentUser.owned.includes("deluxe")) {
+            if (hasDeluxe) {
                 btnDeluxe.innerText = "✓ KÜTÜPHANEDE";
                 btnDeluxe.classList.add("owned");
             } else {
                 btnDeluxe.innerText = "SATIN AL ($79.99)";
                 btnDeluxe.classList.remove("owned");
             }
+        }
+
+        // Sol Kütüphane Panelini Güncelle
+        function renderLibrary() {
+            const listEl = document.getElementById("libraryList");
+            if (!currentUser || !currentUser.library || currentUser.library.length === 0) {
+                listEl.innerHTML = `
+                    <div class="library-empty">
+                        Kütüphanende henüz oyun yok.<br><br>
+                        Mağazadan oyunu satın aldığında özel aktivasyon kodun burada görünecek!
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = "";
+            currentUser.library.forEach(game => {
+                const card = document.createElement("div");
+                card.className = "lib-game-card" + (game.id === "deluxe" ? " deluxe" : "");
+                card.innerHTML = `
+                    <div class="lib-game-title">${game.title}</div>
+                    <div class="lib-game-badge">✓ SATIN ALINDI</div>
+                    <div class="lib-code-box">
+                        <small>AKTİVASYON KODUN:</small>
+                        <strong>${game.code}</strong>
+                    </div>
+                    <button class="lib-use-btn" onclick="autoFillCode('${game.code}')">KODU KULLAN & İNDİR</button>
+                `;
+                listEl.appendChild(card);
+            });
+        }
+
+        // Kütüphanedeki "Kodu Kullan & İndir" butonuna basınca otomatik aşağı kaydırır ve kodu yazar
+        function autoFillCode(code) {
+            const input = document.getElementById("promoCodeInput");
+            input.value = code;
+            document.getElementById("interactive").scrollIntoView({ behavior: "smooth" });
+            redeemGameCode();
         }
 
         function openModal(id) {
@@ -1084,7 +1198,6 @@
             document.getElementById("depositAmount").value = val;
         }
 
-        // Normal Kullanıcı Bakiye Ekleme (Maksimum $250)
         function depositMoney() {
             const amount = parseFloat(document.getElementById("depositAmount").value);
             const msg = document.getElementById("walletMsg");
@@ -1109,7 +1222,6 @@
             document.getElementById("depositAmount").value = "";
         }
 
-        // Admin Limitsiz Dolar Ekleme
         function adminAddMoney() {
             if (!currentUser || !currentUser.isAdmin) return;
             const amount = parseFloat(document.getElementById("adminDollarInput").value);
@@ -1132,13 +1244,14 @@
         function adminResetAccount() {
             if (!currentUser || !currentUser.isAdmin) return;
             currentUser.balance = 0;
-            currentUser.owned = [];
+            currentUser.library = [];
             saveUser();
             updateWalletUI();
-            document.getElementById("adminMsg").innerText = "🔄 Bakiye ve satın alınan paketler sıfırlandı.";
+            renderLibrary();
+            document.getElementById("adminMsg").innerText = "🔄 Bakiye ve kütüphane sıfırlandı.";
         }
 
-        // Dolar ile Oyun Satın Alma
+        // Oyun Satın Alma ve Kod Üretme
         function buyEdition(editionKey, price, title) {
             const statusMsg = document.getElementById("shopStatusMsg");
 
@@ -1147,9 +1260,10 @@
                 return;
             }
 
-            if (currentUser.owned.includes(editionKey)) {
+            const existingGame = currentUser.library.find(item => item.id === editionKey);
+            if (existingGame) {
                 statusMsg.style.color = "#00f3ff";
-                statusMsg.innerText = `ℹ️ ${title} zaten hesabınızda aktif!`;
+                statusMsg.innerHTML = `ℹ️ Bu sürüm zaten Kütüphanende! Kodun: <strong style="color:#ffbe0b;">${existingGame.code}</strong>`;
                 return;
             }
 
@@ -1159,51 +1273,46 @@
                 return;
             }
 
+            const newCode = generateActivationCode();
             currentUser.balance -= price;
-            currentUser.owned.push(editionKey);
+            currentUser.library.push({
+                id: editionKey,
+                title: title,
+                code: newCode
+            });
+
             saveUser();
             updateWalletUI();
+            renderLibrary();
 
             statusMsg.style.color = "#00ff66";
-            statusMsg.innerText = `🎉 TEBRİKLER ${currentUser.username}! ${title} ($${price}) başarıyla satın alındı!`;
+            statusMsg.innerHTML = `🎉 SATIN ALINDI! Oyun sol taraftaki <strong>Kütüphanem</strong> bölümüne eklendi.<br>Özel İndirme Kodun: <span style="color:#ffbe0b; font-family:'Orbitron'; font-size:20px;">${newCode}</span>`;
         }
 
         initUserSystem();
 
-        // ================= KOD KULLANMA SİSTEMİ =================
-        const encodedCodes = [
-            "SzlNMlg=", "UDRMOFI=", "VDdWM04=", "SDVCNlo=", "RDJROVc=",
-            "RjhKMVk=", "TTNDNUs=", "UjZYNFA=", "TDlON1Y=", "WjFIMkI=",
-            "VzREOFE=", "WTdGM0o=", "SzVNNkM=", "UDJSOFg=", "VDhMMU4=",
-            "SDNWN0I=", "RDZaNFc=", "RjlRMlk=", "TTFKNUM=", "UjRDOFA=",
-            "TDdYM1Y=", "WjVONkg=", "WzJCOUQ=", "WThRMUY=", "SzNKN00=",
-            "UDZDNFI=", "VDlYMkw=", "SDFONVo=", "RDRCOFc=", "RjdWM1k=",
-            "TTJRNks=", "UjVKOVA=", "TDhDMVQ=", "WjNYN0g=", "VzZONEQ=",
-            "WTFCMkY=", "SzRROU0=", "UDdKM1I=", "VDJWNkw=", "SDlDNVo="
-        ];
-
+        // ================= KOD ONAYLAMA & İNDİRME =================
         function redeemGameCode() {
             const input = document.getElementById("promoCodeInput").value.trim().toUpperCase();
             const resultDiv = document.getElementById("redeemResult");
+            const downloadBtn = document.getElementById("downloadBtn");
+            const downloadDesc = document.getElementById("downloadDesc");
 
             if (!input) {
-                resultDiv.innerHTML = "<span style='color: #ffbe0b;'>⚠️ Lütfen kod girin!</span>";
+                resultDiv.innerHTML = "<span style='color: #ffbe0b;'>⚠️ Lütfen kütüphanendeki kodu gir!</span>";
                 return;
             }
 
-            let usedCodes = JSON.parse(localStorage.getItem("grca2_used_codes") || "[]");
+            const validUserGame = currentUser && currentUser.library.find(g => g.code === input);
 
-            if (usedCodes.includes(input)) {
-                resultDiv.innerHTML = "<span style='color: #ff007f;'>❌ Bu kod zaten kullanıldı!</span>";
-                return;
-            }
-
-            if (encodedCodes.includes(btoa(input))) {
-                usedCodes.push(input);
-                localStorage.setItem("grca2_used_codes", JSON.stringify(usedCodes));
-                resultDiv.innerHTML = "<span style='color: #00ff66;'>✅ Kod Onaylandı! Sağ taraftan indirebilirsin.</span>";
+            if (validUserGame) {
+                isCodeVerified = true;
+                resultDiv.innerHTML = `<span style='color: #00ff66;'>✅ ${validUserGame.title} kodu onaylandı! Sağ taraftan indirebilirsin.</span>`;
+                downloadBtn.disabled = false;
+                downloadBtn.innerText = "⬇️ OYUNU İNDİRMEYİ BAŞLAT";
+                downloadDesc.innerText = "Kod doğrulandı! İndirmeyi başlatmak için butona tıkla.";
             } else {
-                resultDiv.innerHTML = "<span style='color: #ff3355;'>❌ Geçersiz aktivasyon kodu!</span>";
+                resultDiv.innerHTML = "<span style='color: #ff3355;'>❌ Geçersiz kod! Önce mağazadan oyunu satın alıp kütüphanendeki kodu gir.</span>";
             }
         }
 
@@ -1211,8 +1320,9 @@
             if (e.key === "Enter") redeemGameCode();
         });
 
-        // ================= FAKE İNDİRME SİMÜLASYONU =================
         function startFakeDownload() {
+            if (!isCodeVerified) return;
+
             const btn = document.getElementById("downloadBtn");
             const desc = document.getElementById("downloadDesc");
             const container = document.getElementById("progressContainer");
@@ -1220,13 +1330,14 @@
             const progressText = document.getElementById("progressText");
             const sizeText = document.getElementById("sizeText");
             const timeText = document.getElementById("timeText");
+            const noticeBanner = document.getElementById("releaseNoticeBanner");
 
             btn.style.display = "none";
             desc.innerHTML = "Grand Real City Auto 2 (250 GB) indiriliyor...";
             container.style.display = "block";
 
             let currentPercent = 0;
-            const totalDuration = 600;
+            const totalDuration = 12; // 12 saniyede hızlıca tamamlanır ve mesajı gösterir
             let elapsed = 0;
 
             const interval = setInterval(() => {
@@ -1236,24 +1347,24 @@
                 if (currentPercent >= 100) {
                     currentPercent = 100;
                     clearInterval(interval);
-                    desc.innerHTML = "<span style='color:#00ff66; font-weight:900;'>🎉 İNDİRME TAMAMLANDI!</span>";
+                    fill.style.width = "100%";
+                    desc.innerHTML = "<span style='color:#00ff66; font-weight:900;'>✅ İNDİRME TAMAMLANDI!</span>";
                     progressText.innerHTML = "İndirildi %100";
                     sizeText.innerHTML = "250 GB / 250 GB";
-                    timeText.innerHTML = "Şaka şaka! Asıl oyun 15 Şubatta çıkıyor 😄";
+                    timeText.innerHTML = "Tamamlandı";
+                    noticeBanner.style.display = "block";
                 } else {
                     fill.style.width = currentPercent + "%";
                     progressText.innerHTML = "İndiriliyor... %" + Math.floor(currentPercent);
                     let downloadedGB = ((currentPercent / 100) * 250).toFixed(1);
                     sizeText.innerHTML = downloadedGB + " GB / 250 GB";
                     let remainingSeconds = totalDuration - elapsed;
-                    let mins = Math.floor(remainingSeconds / 60);
-                    let secs = remainingSeconds % 60;
-                    timeText.innerHTML = `Kalan: ${mins} dk ${secs} sn`;
+                    timeText.innerHTML = `Kalan: ${remainingSeconds} sn`;
                 }
             }, 1000);
         }
 
-        // ================= MÜZİK VE GERİ SAYIMLAR =================
+        // ================= MÜZİK VE 31 ARALIK GERİ SAYIMI =================
         let isMusicPlaying = true;
         function toggleMusic() {
             const iframe = document.querySelector('iframe');
@@ -1264,61 +1375,32 @@
                 btn.style.background = "#333";
                 isMusicPlaying = false;
             } else {
-                iframe.src = "https://www.youtube.com/embed/K7f_7eXBdOI?autoplay=1&loop=1&playlist=K7f_7eXBdOI";
+                iframe.src = "https://youtu.be/GsLp0CAw-7M?si=Wm4GMDiLhKxXRMU-";
                 btn.innerHTML = "🎵 MÜZİK: AÇIK";
                 btn.style.background = "linear-gradient(45deg, #00f3ff, #8338ec)";
                 isMusicPlaying = true;
             }
         }
 
-        const today = new Date();
-        const trailerDate = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 18, 0, 0).getTime();
-        const overviewDate = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 18, 20, 0).getTime();
-        const releaseDate = new Date("February 15, 2027 00:00:00").getTime();
-        const onlineDate = new Date("June 30, 2027 00:00:00").getTime();
+        // 31 Aralık 2026 Hedef Tarihi
+        const releaseDate = new Date("December 31, 2026 00:00:00").getTime();
 
         setInterval(() => {
             const now = new Date().getTime();
-
-            const trailerDiff = trailerDate - now;
-            if (trailerDiff > 0) {
-                const totalMinutes = Math.floor(trailerDiff / (1000 * 60));
-                const seconds = Math.floor((trailerDiff % (1000 * 60)) / 1000);
-                document.getElementById("t-minutes").innerText = String(totalMinutes).padStart(2, '0');
-                document.getElementById("t-seconds").innerText = String(seconds).padStart(2, '0');
-            } else {
-                document.getElementById("trailerCountdown").innerHTML = "<div style='color:#00ff66; font-weight:900; font-size:18px;'><a href='https://www.youtube.com/watch?v=B4pyXhO2hb8' target='_blank' style='color:#00ff66; text-decoration:underline;'>FRAGMAN YAYINLANDI! İZLEMEK İÇİN TIKLA</a></div>";
-            }
-
-            const overviewDiff = overviewDate - now;
-            if (overviewDiff > 0) {
-                const ovTotalMinutes = Math.floor(overviewDiff / (1000 * 60));
-                const ovSeconds = Math.floor((overviewDiff % (1000 * 60)) / 1000);
-                document.getElementById("ov-minutes").innerText = String(ovTotalMinutes).padStart(2, '0');
-                document.getElementById("ov-seconds").innerText = String(ovSeconds).padStart(2, '0');
-            } else {
-                document.getElementById("overviewCountdown").innerHTML = "<div style='color:#00ff66; font-weight:900; font-size:16px;'>DETAYLI OYUN BAKIŞI YAYINLANDI!</div>";
-            }
-
             const releaseDiff = releaseDate - now;
-            if (releaseDiff > 0) {
-                const totalSec = Math.floor(releaseDiff / 1000);
-                document.getElementById("r-months").innerText = String(Math.floor(totalSec / (30 * 24 * 60 * 60))).padStart(2, '0');
-                document.getElementById("r-weeks").innerText = String(Math.floor((totalSec % (30 * 24 * 60 * 60)) / (7 * 24 * 60 * 60))).padStart(2, '0');
-                document.getElementById("r-days").innerText = String(Math.floor((totalSec % (7 * 24 * 60 * 60)) / (24 * 60 * 60))).padStart(2, '0');
-                document.getElementById("r-hours").innerText = String(Math.floor((totalSec % (24 * 60 * 60)) / (60 * 60))).padStart(2, '0');
-                document.getElementById("r-minutes").innerText = String(Math.floor((totalSec % (60 * 60)) / 60)).padStart(2, '0');
-                document.getElementById("r-seconds").innerText = String(totalSec % 60).padStart(2, '0');
-            }
 
-            const onlineDiff = onlineDate - now;
-            if (onlineDiff > 0) {
-                const oTotalSec = Math.floor(onlineDiff / 1000);
-                document.getElementById("o-months").innerText = String(Math.floor(oTotalSec / (30 * 24 * 60 * 60))).padStart(2, '0');
-                document.getElementById("o-days").innerText = String(Math.floor((oTotalSec % (30 * 24 * 60 * 60)) / (24 * 60 * 60))).padStart(2, '0');
-                document.getElementById("o-hours").innerText = String(Math.floor((oTotalSec % (24 * 60 * 60)) / (60 * 60))).padStart(2, '0');
-                document.getElementById("o-minutes").innerText = String(Math.floor((oTotalSec % (60 * 60)) / 60)).padStart(2, '0');
-                document.getElementById("o-seconds").innerText = String(oTotalSec % 60).padStart(2, '0');
+            if (releaseDiff > 0) {
+                const days = Math.floor(releaseDiff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((releaseDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((releaseDiff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((releaseDiff % (1000 * 60)) / 1000);
+
+                document.getElementById("r-days").innerText = String(days).padStart(2, '0');
+                document.getElementById("r-hours").innerText = String(hours).padStart(2, '0');
+                document.getElementById("r-minutes").innerText = String(minutes).padStart(2, '0');
+                document.getElementById("r-seconds").innerText = String(seconds).padStart(2, '0');
+            } else {
+                document.getElementById("releaseCountdown").innerHTML = "<div style='color:#00ff66; font-family:Orbitron; font-size:24px; font-weight:900;'>OYUN YAYINDA!</div>";
             }
         }, 1000);
     </script>
