@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CyberNorth Games | Grand Real City Auto 2</title>
+    <title>CyberNorth Games | Grand Real City Auto 3 — Liberty City</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Orbitron:wght@700;900&family=Inter:wght@400;600;700&display=swap');
 
         * {
             margin: 0;
@@ -14,9 +14,9 @@
         }
 
         body {
-            background: radial-gradient(circle at top, #1f0836 0%, #090312 65%, #040108 100%);
-            color: #ffffff;
-            font-family: 'Rajdhani', sans-serif;
+            background: linear-gradient(180deg, #0b1118 0%, #111923 45%, #070a0f 100%);
+            color: #e6ecf2;
+            font-family: 'Inter', sans-serif;
             min-height: 100vh;
             overflow-x: hidden;
             padding-left: 280px;
@@ -25,18 +25,19 @@
 
         /* ================= ANONS BANDI ================= */
         .announcement-bar {
-            background: linear-gradient(90deg, #ff007f, #8338ec, #00f3ff);
-            color: #040108;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 12px;
-            font-weight: 900;
+            background: linear-gradient(90deg, #d99b00, #f5b800, #d99b00);
+            color: #070a0f;
+            font-family: 'Oswald', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
             text-align: center;
             padding: 9px 16px;
             letter-spacing: 1px;
+            text-transform: uppercase;
             position: sticky;
             top: 0;
             z-index: 150;
-            box-shadow: 0 2px 15px rgba(255, 0, 127, 0.45);
+            box-shadow: 0 2px 15px rgba(245, 184, 0, 0.35);
         }
 
         /* ================= SOL KÜTÜPHANE PANELİ ================= */
@@ -46,28 +47,28 @@
             left: 0;
             width: 280px;
             height: 100vh;
-            background: rgba(10, 3, 20, 0.96);
-            border-right: 2px solid rgba(0, 243, 255, 0.35);
-            box-shadow: 5px 0 30px rgba(0, 243, 255, 0.15);
+            background: rgba(9, 13, 19, 0.98);
+            border-right: 2px solid #243345;
+            box-shadow: 5px 0 30px rgba(0, 0, 0, 0.65);
             z-index: 200;
             display: flex;
             flex-direction: column;
             padding: 22px 18px;
-            backdrop-filter: blur(12px);
         }
 
         .library-header {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 16px;
-            font-weight: 900;
-            color: #00f3ff;
-            letter-spacing: 2px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #f5b800;
+            letter-spacing: 1.5px;
             padding-bottom: 14px;
-            border-bottom: 1px solid rgba(255, 0, 127, 0.4);
+            border-bottom: 1px solid #243345;
             margin-bottom: 18px;
             display: flex;
             align-items: center;
             gap: 8px;
+            text-transform: uppercase;
         }
 
         .library-list {
@@ -79,35 +80,44 @@
         }
 
         .library-empty {
-            color: #8d7ba8;
-            font-size: 14px;
+            color: #7d92ab;
+            font-size: 13px;
             text-align: center;
-            margin-top: 30px;
-            line-height: 1.5;
-            padding: 15px;
-            border: 1px dashed rgba(255, 255, 255, 0.15);
-            border-radius: 12px;
+            margin-top: 25px;
+            line-height: 1.6;
+            padding: 16px;
+            border: 1px dashed #2d4057;
+            border-radius: 10px;
         }
 
         .lib-game-card {
-            background: rgba(22, 8, 44, 0.9);
-            border: 1px solid #ff007f;
-            border-radius: 12px;
+            background: #121a24;
+            border: 1px solid #2e4259;
+            border-left: 4px solid #66c2ff;
+            border-radius: 8px;
             padding: 14px;
-            box-shadow: 0 0 15px rgba(255, 0, 127, 0.2);
         }
 
         .lib-game-card.deluxe {
-            border-color: #ffbe0b;
-            box-shadow: 0 0 15px rgba(255, 190, 11, 0.25);
+            border-left-color: #f5b800;
+        }
+
+        .lib-game-card.pending {
+            border-left-color: #f5b800;
+        }
+
+        .lib-game-card.rejected {
+            border-left-color: #ff7a8f;
+            opacity: 0.85;
         }
 
         .lib-game-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 13px;
-            font-weight: 900;
+            font-family: 'Oswald', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
             color: #ffffff;
             margin-bottom: 6px;
+            letter-spacing: 0.5px;
         }
 
         .lib-game-badge {
@@ -115,17 +125,29 @@
             font-size: 10px;
             font-weight: 700;
             padding: 2px 8px;
-            border-radius: 6px;
-            background: rgba(0, 255, 102, 0.15);
-            color: #00ff66;
-            border: 1px solid #00ff66;
+            border-radius: 4px;
+            background: rgba(46, 204, 113, 0.15);
+            color: #2ecc71;
+            border: 1px solid #2ecc71;
             margin-bottom: 10px;
         }
 
+        .lib-game-badge.pending {
+            background: rgba(245, 184, 0, 0.15);
+            color: #f5b800;
+            border-color: #f5b800;
+        }
+
+        .lib-game-badge.rejected {
+            background: rgba(255, 122, 143, 0.15);
+            color: #ff7a8f;
+            border-color: #ff7a8f;
+        }
+
         .lib-code-box {
-            background: rgba(6, 2, 12, 0.95);
-            border: 1px dashed #00f3ff;
-            border-radius: 8px;
+            background: #080c12;
+            border: 1px dashed #66c2ff;
+            border-radius: 6px;
             padding: 8px;
             text-align: center;
             margin-bottom: 10px;
@@ -134,29 +156,34 @@
         .lib-code-box small {
             display: block;
             font-size: 10px;
-            color: #b8a9d6;
+            color: #8ea3bc;
             margin-bottom: 2px;
         }
 
         .lib-code-box strong {
             font-family: 'Orbitron', sans-serif;
-            font-size: 14px;
-            color: #00f3ff;
-            letter-spacing: 2px;
+            font-size: 13px;
+            color: #f5b800;
+            letter-spacing: 1.5px;
         }
 
         .lib-use-btn {
             width: 100%;
             padding: 8px;
-            border-radius: 8px;
+            border-radius: 6px;
             border: none;
-            background: linear-gradient(90deg, #00f3ff, #8338ec);
-            color: #ffffff;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 11px;
-            font-weight: 900;
+            background: #f5b800;
+            color: #070a0f;
+            font-family: 'Oswald', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
             cursor: pointer;
             transition: 0.2s;
+        }
+
+        .lib-use-btn:hover {
+            background: #ffd042;
         }
 
         @media (max-width: 900px) {
@@ -168,7 +195,7 @@
                 width: 100%;
                 height: auto;
                 border-right: none;
-                border-bottom: 2px solid rgba(0, 243, 255, 0.35);
+                border-bottom: 2px solid #243345;
             }
         }
 
@@ -179,8 +206,8 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(4, 1, 8, 0.94);
-            backdrop-filter: blur(12px);
+            background: rgba(5, 8, 12, 0.94);
+            backdrop-filter: blur(8px);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -190,41 +217,37 @@
         }
 
         .modal-box {
-            background: rgba(18, 6, 36, 0.98);
-            border: 2px solid #00f3ff;
-            border-radius: 18px;
+            background: #101720;
+            border: 1px solid #30445b;
+            border-top: 4px solid #f5b800;
+            border-radius: 10px;
             padding: 30px 26px;
             max-width: 440px;
             width: 100%;
             text-align: center;
-            box-shadow: 0 0 40px rgba(0, 243, 255, 0.35);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
             position: relative;
             max-height: 90vh;
             overflow-y: auto;
         }
 
         .modal-box.admin-theme {
-            max-width: 620px;
-            border-color: #ffbe0b;
-            box-shadow: 0 0 40px rgba(255, 190, 11, 0.4);
+            max-width: 660px;
+            border-top-color: #f5b800;
             text-align: left;
         }
 
         .modal-box h2 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 20px;
-            color: #00f3ff;
-            margin-bottom: 10px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 24px;
+            color: #f5b800;
+            margin-bottom: 8px;
             letter-spacing: 1px;
-        }
-
-        .modal-box.admin-theme h2 {
-            color: #ffbe0b;
-            text-align: center;
+            text-transform: uppercase;
         }
 
         .modal-box p {
-            color: #cbbbe8;
+            color: #9ab0c9;
             font-size: 14px;
             margin-bottom: 16px;
         }
@@ -233,75 +256,126 @@
             width: 100%;
             padding: 11px 14px;
             margin-bottom: 11px;
-            border-radius: 10px;
-            border: 1px solid #ff007f;
-            background: rgba(9, 3, 18, 0.95);
+            border-radius: 6px;
+            border: 1px solid #2c3e54;
+            background: #080c12;
             color: #ffffff;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
             outline: none;
         }
 
         .modal-input:focus {
-            border-color: #00f3ff;
-            box-shadow: 0 0 12px rgba(0, 243, 255, 0.5);
+            border-color: #f5b800;
         }
 
         .modal-btn {
             width: 100%;
             padding: 12px;
-            border-radius: 10px;
-            background: linear-gradient(90deg, #ff007f, #8338ec);
-            color: #ffffff;
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 900;
-            font-size: 13px;
+            border-radius: 6px;
+            background: #66c2ff;
+            color: #070a0f;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
             border: none;
             cursor: pointer;
             letter-spacing: 1px;
-            transition: 0.3s;
+            text-transform: uppercase;
+            transition: 0.2s;
         }
 
         .modal-btn:hover {
-            box-shadow: 0 0 20px rgba(255, 0, 127, 0.8);
+            background: #8cd3ff;
         }
 
         .modal-btn.gold-btn {
-            background: linear-gradient(90deg, #ffbe0b, #ff6b00);
-            color: #040108;
+            background: #f5b800;
+            color: #070a0f;
+        }
+
+        .modal-btn.gold-btn:hover {
+            background: #ffd042;
         }
 
         .close-modal {
             position: absolute;
-            top: 14px;
-            right: 18px;
+            top: 12px;
+            right: 16px;
             background: none;
             border: none;
-            color: #ff007f;
-            font-size: 24px;
-            font-weight: bold;
+            color: #9ab0c9;
+            font-size: 26px;
             cursor: pointer;
         }
 
         .admin-section-card {
-            background: rgba(11, 3, 24, 0.92);
-            border: 1px solid rgba(255, 190, 11, 0.3);
-            border-radius: 12px;
+            background: #0b1017;
+            border: 1px solid #243345;
+            border-radius: 8px;
             padding: 16px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .admin-section-card h3 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 14px;
-            color: #00f3ff;
+            font-family: 'Oswald', sans-serif;
+            font-size: 15px;
+            color: #66c2ff;
             margin-bottom: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
         .admin-row-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
+        }
+
+        .order-item {
+            background: #101720;
+            border: 1px solid #2a3b4f;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .order-meta {
+            font-size: 13px;
+            color: #c5d4e6;
+            line-height: 1.5;
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .accept-btn {
+            background: #2ecc71;
+            color: #070a0f;
+            border: none;
+            border-radius: 5px;
+            padding: 8px 12px;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .reject-btn {
+            background: #a83244;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            padding: 8px 12px;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
         }
 
         @media (max-width: 550px) {
@@ -315,11 +389,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 16px 5%;
-            background: rgba(9, 3, 18, 0.92);
-            border-bottom: 1px solid rgba(255, 0, 127, 0.25);
+            padding: 14px 5%;
+            background: rgba(9, 13, 19, 0.94);
+            border-bottom: 1px solid #243345;
             position: sticky;
-            top: 32px;
+            top: 34px;
             z-index: 100;
             backdrop-filter: blur(8px);
             flex-wrap: wrap;
@@ -327,94 +401,91 @@
         }
 
         .logo {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 18px;
-            font-weight: 900;
+            font-family: 'Oswald', sans-serif;
+            font-size: 21px;
+            font-weight: 700;
             letter-spacing: 2px;
-            background: linear-gradient(90deg, #00f3ff, #ff007f);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #f5b800;
+            text-transform: uppercase;
         }
 
         nav {
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 14px;
+            gap: 16px;
         }
 
         nav a {
-            color: #d0c4e8;
+            color: #b7c8db;
             text-decoration: none;
-            font-weight: 700;
-            font-size: 13px;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 500;
+            font-size: 14px;
             letter-spacing: 1px;
-            transition: 0.3s;
+            transition: 0.2s;
         }
 
         nav a:hover {
-            color: #00f3ff;
-            text-shadow: 0 0 10px #00f3ff;
+            color: #f5b800;
         }
 
         .user-wallet-bar {
             display: flex;
             align-items: center;
             gap: 8px;
-            background: rgba(18, 6, 36, 0.9);
-            border: 1px solid #00f3ff;
+            background: #121a24;
+            border: 1px solid #2c3e54;
             padding: 6px 12px;
-            border-radius: 50px;
+            border-radius: 6px;
             flex-wrap: wrap;
         }
 
         .user-name-tag {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 11px;
-            color: #ffffff;
+            font-size: 12px;
+            color: #e6ecf2;
             font-weight: 700;
         }
 
         .balance-tag {
             font-family: 'Orbitron', sans-serif;
             font-size: 13px;
-            color: #00ff66;
-            font-weight: 900;
+            color: #2ecc71;
+            font-weight: 700;
         }
 
         .wallet-btn {
-            background: linear-gradient(90deg, #00f3ff, #8338ec);
+            background: #66c2ff;
             border: none;
-            color: #fff;
+            color: #070a0f;
             padding: 5px 10px;
-            border-radius: 20px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 10px;
+            border-radius: 4px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 12px;
             font-weight: 700;
             cursor: pointer;
         }
 
         .admin-nav-btn {
-            background: linear-gradient(90deg, #ffbe0b, #ff6b00);
+            background: #f5b800;
             border: none;
-            color: #040108;
+            color: #070a0f;
             padding: 5px 10px;
-            border-radius: 20px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 10px;
-            font-weight: 900;
+            border-radius: 4px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
             cursor: pointer;
             display: none;
-            box-shadow: 0 0 12px rgba(255, 190, 11, 0.6);
         }
 
         .logout-btn {
-            background: rgba(255, 0, 127, 0.25);
-            border: 1px solid #ff007f;
-            color: #ff66b2;
+            background: #2b1820;
+            border: 1px solid #a83244;
+            color: #ff7a8f;
             padding: 4px 9px;
-            border-radius: 20px;
-            font-size: 10px;
+            border-radius: 4px;
+            font-size: 11px;
             font-weight: 700;
             cursor: pointer;
         }
@@ -422,71 +493,56 @@
         /* ================= HERO & SAYAÇLAR ================= */
         .hero {
             text-align: center;
-            padding: 55px 20px 35px;
+            padding: 70px 20px 50px;
             position: relative;
-        }
-
-        .retro-sun {
-            width: 240px;
-            height: 240px;
-            border-radius: 50%;
-            background: linear-gradient(180deg, #ffbe0b 0%, #ff007f 60%, #8338ec 100%);
-            position: absolute;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            opacity: 0.22;
-            filter: blur(3px);
-            z-index: 0;
+            background: radial-gradient(circle at top, rgba(102, 194, 255, 0.14) 0%, rgba(11, 17, 24, 0) 65%);
+            border-bottom: 1px solid #1f2c3c;
         }
 
         .badge {
             display: inline-block;
-            border: 1px solid #00f3ff;
-            color: #00f3ff;
-            padding: 6px 18px;
-            border-radius: 50px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 12px;
+            background: #f5b800;
+            color: #070a0f;
+            padding: 5px 16px;
+            border-radius: 4px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
             letter-spacing: 2px;
-            margin-bottom: 15px;
-            position: relative;
-            z-index: 1;
-            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+            margin-bottom: 16px;
         }
 
         h1 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(26px, 4vw, 46px);
-            font-weight: 900;
-            line-height: 1.15;
-            margin-bottom: 12px;
-            position: relative;
-            z-index: 1;
-            text-shadow: 0 0 25px rgba(255, 0, 127, 0.8), 0 0 45px rgba(255, 0, 127, 0.4);
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(34px, 5vw, 60px);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #ffffff;
+            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.7);
         }
 
         .subtitle {
-            color: #b8a9d6;
-            font-size: 16px;
-            max-width: 550px;
-            margin: 0 auto 30px;
-            position: relative;
-            z-index: 1;
+            color: #9ab0c9;
+            font-size: 17px;
+            max-width: 600px;
+            margin: 0 auto 36px;
+            line-height: 1.5;
         }
 
         .countdown-container {
-            margin-bottom: 30px;
-            position: relative;
-            z-index: 1;
+            margin-bottom: 10px;
         }
 
         .countdown-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 14px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 16px;
             letter-spacing: 2px;
-            margin-bottom: 12px;
-            color: #ffbe0b;
+            margin-bottom: 14px;
+            color: #f5b800;
+            text-transform: uppercase;
         }
 
         .countdown {
@@ -497,95 +553,106 @@
         }
 
         .time-box {
-            background: rgba(18, 6, 36, 0.9);
-            border: 2px solid #ff007f;
-            border-radius: 12px;
-            min-width: 95px;
+            background: #0e151e;
+            border: 1px solid #2d4057;
+            border-bottom: 3px solid #f5b800;
+            border-radius: 8px;
+            min-width: 96px;
             padding: 16px 10px;
-            box-shadow: 0 0 20px rgba(255, 0, 127, 0.4);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
         }
 
         .time-box span {
             display: block;
             font-family: 'Orbitron', sans-serif;
-            font-size: 32px;
+            font-size: 30px;
             font-weight: 900;
-            color: #00f3ff;
-            text-shadow: 0 0 12px rgba(0, 243, 255, 0.8);
+            color: #ffffff;
         }
 
         .time-box small {
             display: block;
             margin-top: 4px;
             font-size: 11px;
-            letter-spacing: 1px;
-            color: #ff66b2;
+            letter-spacing: 1.5px;
+            color: #66c2ff;
             font-weight: 700;
         }
 
         /* ================= BÖLÜMLER ================= */
         .section-container {
-            padding: 45px 6%;
+            padding: 48px 6%;
             max-width: 1150px;
             margin: 0 auto;
         }
 
         .section-title {
             text-align: center;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 26px;
-            font-weight: 900;
-            color: #00f3ff;
-            text-shadow: 0 0 18px rgba(0, 243, 255, 0.6);
+            font-family: 'Oswald', sans-serif;
+            font-size: 30px;
+            font-weight: 700;
+            color: #ffffff;
             margin-bottom: 30px;
             letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: #f5b800;
+            margin: 10px auto 0;
         }
 
         .characters-grid, .features-grid, .specs-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 22px;
-            margin-bottom: 40px;
+            margin-bottom: 30px;
         }
 
         .char-card, .feature-box, .spec-card {
-            background: rgba(17, 7, 34, 0.9);
-            border: 1px solid rgba(255, 0, 127, 0.35);
-            border-radius: 14px;
-            padding: 22px;
+            background: #101720;
+            border: 1px solid #243345;
+            border-radius: 8px;
+            padding: 24px;
             text-align: center;
         }
 
         .char-card h3, .spec-card h3 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 19px;
-            color: #ffbe0b;
+            font-family: 'Oswald', sans-serif;
+            font-size: 20px;
+            color: #f5b800;
             margin-bottom: 10px;
+            letter-spacing: 1px;
         }
 
         .feature-box h4 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 17px;
-            color: #00f3ff;
+            font-family: 'Oswald', sans-serif;
+            font-size: 18px;
+            color: #66c2ff;
             margin-bottom: 10px;
         }
 
         .char-card p, .feature-box p {
-            color: #cbbbe8;
+            color: #9ab0c9;
             font-size: 14px;
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
         .spec-card {
             text-align: left;
-            border-color: rgba(255, 190, 11, 0.4);
+            border-top: 3px solid #66c2ff;
         }
 
         .spec-card ul {
             list-style: none;
-            color: #d0c4e8;
+            color: #c5d4e6;
             font-size: 14px;
-            line-height: 1.9;
+            line-height: 2;
         }
 
         /* ================= MAĞAZA & KONSOL KARTLARI ================= */
@@ -596,75 +663,76 @@
         }
 
         .card {
-            background: rgba(17, 7, 34, 0.92);
-            border: 1px solid rgba(0, 243, 255, 0.3);
-            border-radius: 16px;
+            background: #101720;
+            border: 1px solid #2a3b4f;
+            border-radius: 10px;
             padding: 26px 22px;
             text-align: center;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: #66c2ff;
         }
 
         .card.featured {
-            border: 2px solid #ffbe0b;
-            box-shadow: 0 0 25px rgba(255, 190, 11, 0.25);
-        }
-
-        .card.console-card {
-            border-color: rgba(0, 243, 255, 0.5);
+            border: 2px solid #f5b800;
         }
 
         .card h3 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 19px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 21px;
             margin-bottom: 10px;
             color: #ffffff;
+            letter-spacing: 1px;
         }
 
         .price {
             font-family: 'Orbitron', sans-serif;
-            font-size: 30px;
+            font-size: 28px;
             font-weight: 900;
-            color: #00ff66;
+            color: #2ecc71;
             margin-bottom: 16px;
-            text-shadow: 0 0 12px rgba(0, 255, 102, 0.4);
         }
 
         .card ul {
             list-style: none;
-            color: #cbbbe8;
+            color: #b7c8db;
             margin-bottom: 22px;
-            line-height: 1.85;
-            font-size: 15px;
+            line-height: 1.9;
+            font-size: 14px;
             text-align: left;
-            padding-left: 10px;
+            padding-left: 8px;
         }
 
         .buy-btn {
             display: inline-block;
             width: 100%;
             padding: 13px;
-            border-radius: 10px;
-            background: linear-gradient(90deg, #ff007f, #8338ec);
-            color: #ffffff;
-            font-family: 'Orbitron', sans-serif;
+            border-radius: 6px;
+            background: #f5b800;
+            color: #070a0f;
+            font-family: 'Oswald', sans-serif;
             font-weight: 700;
-            font-size: 13px;
+            font-size: 15px;
             letter-spacing: 1px;
-            transition: 0.3s;
+            text-transform: uppercase;
+            transition: 0.2s;
             border: none;
             cursor: pointer;
         }
 
         .buy-btn:hover {
-            box-shadow: 0 0 20px rgba(255, 0, 127, 0.8);
+            background: #ffd042;
         }
 
         .buy-btn.owned {
-            background: linear-gradient(90deg, #00ff66, #00b347);
-            color: #040108;
-            font-weight: 900;
+            background: #2ecc71;
+            color: #070a0f;
         }
 
         /* ================= KOD & İNDİRME MERKEZİ ================= */
@@ -675,21 +743,20 @@
         }
 
         .panel-box {
-            background: rgba(17, 7, 34, 0.95);
-            border: 2px solid #00f3ff;
-            border-radius: 18px;
+            background: #101720;
+            border: 1px solid #2c3e54;
+            border-top: 3px solid #66c2ff;
+            border-radius: 10px;
             padding: 32px 24px;
             text-align: center;
-            box-shadow: 0 0 30px rgba(0, 243, 255, 0.2);
         }
 
         .panel-box.download-panel {
-            border-color: #ff007f;
-            box-shadow: 0 0 30px rgba(255, 0, 127, 0.2);
+            border-top-color: #f5b800;
         }
 
         .panel-box p {
-            color: #cbbbe8;
+            color: #9ab0c9;
             font-size: 14px;
             margin-bottom: 18px;
             min-height: 40px;
@@ -706,10 +773,10 @@
             flex: 1;
             min-width: 170px;
             padding: 13px 15px;
-            border-radius: 10px;
-            border: 2px solid #ff007f;
-            background: rgba(9, 3, 18, 0.9);
-            color: #00f3ff;
+            border-radius: 6px;
+            border: 1px solid #354b66;
+            background: #080c12;
+            color: #f5b800;
             font-family: 'Orbitron', sans-serif;
             font-size: 15px;
             font-weight: 700;
@@ -721,39 +788,31 @@
 
         .action-btn {
             padding: 13px 22px;
-            border-radius: 10px;
-            background: linear-gradient(90deg, #00f3ff, #8338ec);
-            color: #ffffff;
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 900;
-            font-size: 12px;
+            border-radius: 6px;
+            background: #66c2ff;
+            color: #070a0f;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
             letter-spacing: 1px;
             border: none;
             cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .action-btn:hover {
-            box-shadow: 0 0 20px rgba(0, 243, 255, 0.8);
-            transform: scale(1.03);
         }
 
         .download-action-btn {
-            background: linear-gradient(90deg, #ff007f, #8338ec);
+            background: #f5b800;
         }
 
         .download-action-btn:disabled {
-            background: #2a1d3d;
-            color: #7c6b9e;
+            background: #1d2836;
+            color: #65788f;
             cursor: not-allowed;
-            box-shadow: none;
-            transform: none;
         }
 
         #redeemResult {
             margin-top: 14px;
             font-size: 14px;
-            font-weight: 700;
+            font-weight: 600;
             min-height: 22px;
         }
 
@@ -768,56 +827,55 @@
             justify-content: space-between;
             font-family: 'Orbitron', sans-serif;
             font-size: 12px;
-            color: #00f3ff;
+            color: #66c2ff;
             margin-bottom: 8px;
         }
 
         .progress-bar-bg {
             width: 100%;
-            height: 18px;
-            background: rgba(9, 3, 18, 0.9);
-            border: 2px solid #ff007f;
-            border-radius: 10px;
+            height: 16px;
+            background: #080c12;
+            border: 1px solid #2d4057;
+            border-radius: 6px;
             overflow: hidden;
         }
 
         .progress-bar-fill {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, #ff007f, #00f3ff);
-            box-shadow: 0 0 15px #00f3ff;
-            transition: width 0.1s linear;
+            background: linear-gradient(90deg, #66c2ff, #f5b800);
+            transition: width 0.2s linear;
         }
 
         .download-stats {
             display: flex;
             justify-content: space-between;
             font-size: 13px;
-            color: #b8a9d6;
+            color: #9ab0c9;
             margin-top: 8px;
         }
 
         .release-notice-banner {
             margin-top: 15px;
             padding: 14px;
-            border-radius: 10px;
-            background: rgba(0, 255, 102, 0.15);
-            border: 2px solid #00ff66;
-            color: #00ff66;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 15px;
-            font-weight: 900;
+            border-radius: 6px;
+            background: rgba(46, 204, 113, 0.14);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+            font-family: 'Oswald', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 1px;
             text-align: center;
-            text-shadow: 0 0 10px rgba(0, 255, 102, 0.5);
             display: none;
         }
 
         footer {
             text-align: center;
             padding: 25px 25px 90px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            color: #7c6b9e;
-            font-size: 14px;
+            border-top: 1px solid #1f2c3c;
+            color: #6f849c;
+            font-size: 13px;
         }
     </style>
 </head>
@@ -825,13 +883,13 @@
 
     <!-- SİTE ÜST ANONS BANDI -->
     <div id="siteAnnouncementBar" class="announcement-bar">
-        📢 DUYURU: Grand Real City Auto 2 ön siparişleri açıldı! Kütüphanendeki kod ile ön yüklemeyi başlatabilirsin.
+        📢 DUYURU: Grand Real City Auto 3 — Liberty City ön siparişleri açıldı! Kütüphanendeki kod ile ön yüklemeyi başlatabilirsin.
     </div>
 
     <!-- SOL KÜTÜPHANE PANELİ -->
     <aside class="library-sidebar">
         <div class="library-header">
-            <span>🎮</span> KÜTÜPHANEM
+            <span>🗽</span> KÜTÜPHANEM
         </div>
         <div id="libraryList" class="library-list">
             <div class="library-empty">
@@ -844,31 +902,31 @@
     <!-- 1. OTURUM AÇMA EKRANI -->
     <div id="loginModal" class="modal-overlay">
         <div class="modal-box">
-            <h2>CYBERNORTH PORTAL</h2>
-            <p>Mağazaya ve Kütüphaneye erişmek için oturum açın.</p>
+            <h2>CYBERNORTH — LIBERTY CITY</h2>
+            <p>Grand Real City Auto 3 mağazasına ve kütüphaneye erişmek için oturum açın.</p>
             <input type="text" id="loginUsername" class="modal-input" placeholder="Kullanıcı Adı (Örn: Oyuncu123)">
             <input type="password" id="loginPassword" class="modal-input" placeholder="Admin Şifresi (Varsayılan: 2026)">
-            <button onclick="handleLogin()" class="modal-btn">GİRİŞ YAP</button>
-            <p id="loginError" style="color:#ff007f; margin-top:12px; margin-bottom:0; font-weight:700;"></p>
-            <div style="margin-top:15px; font-size:12px; color:#8d7ba8;">
+            <button onclick="handleLogin()" class="modal-btn gold-btn">GİRİŞ YAP</button>
+            <p id="loginError" style="color:#ff7a8f; margin-top:12px; margin-bottom:0; font-weight:700;"></p>
+            <div style="margin-top:15px; font-size:12px; color:#7d92ab;">
                 * Kurucu girişi için kullanıcı adına <strong>MUSTAFA</strong> yazın.
             </div>
         </div>
     </div>
 
-    <!-- 2. BAKİYE EKLEME PENCERESİ (Maksimum $250) -->
+    <!-- 2. BAKİYE EKLEME PENCERESİ (Maksimum $15,000) -->
     <div id="walletModal" class="modal-overlay" style="display: none;">
         <div class="modal-box">
             <button class="close-modal" onclick="closeModal('walletModal')">&times;</button>
             <h2>BAKİYE YÜKLE ($)</h2>
-            <p>Hesabınızda en fazla <strong>$250.00</strong> bakiye bulundurabilirsiniz.</p>
+            <p>Hesabınızda en fazla <strong>$15,000.00</strong> bakiye bulundurabilirsiniz.</p>
             <div style="display:flex; gap:10px; margin-bottom:15px;">
-                <button class="wallet-btn" style="flex:1; padding:10px;" onclick="setDepositAmount(50)">+$50</button>
-                <button class="wallet-btn" style="flex:1; padding:10px;" onclick="setDepositAmount(100)">+$100</button>
-                <button class="wallet-btn" style="flex:1; padding:10px;" onclick="setDepositAmount(250)">+$250</button>
+                <button class="wallet-btn" style="flex:1; padding:10px;" onclick="setDepositAmount(500)">+$500</button>
+                <button class="wallet-btn" style="flex:1; padding:10px;" onclick="setDepositAmount(2500)">+$2,500</button>
+                <button class="wallet-btn" style="flex:1; padding:10px;" onclick="setDepositAmount(15000)">+$15,000</button>
             </div>
-            <input type="number" id="depositAmount" class="modal-input" placeholder="Tutar Girin ($1 - $250)" min="1" max="250">
-            <button onclick="depositMoney()" class="modal-btn">BAKİYE EKLE</button>
+            <input type="number" id="depositAmount" class="modal-input" placeholder="Tutar Girin ($1 - $15,000)" min="1" max="15000">
+            <button onclick="depositMoney()" class="modal-btn gold-btn">BAKİYE EKLE</button>
             <p id="walletMsg" style="margin-top:12px; margin-bottom:0; font-weight:700;"></p>
         </div>
     </div>
@@ -878,29 +936,32 @@
         <div class="modal-box admin-theme">
             <button class="close-modal" onclick="closeModal('adminModal')">&times;</button>
             <h2>👑 KURUCU ADMIN KONTROL MERKEZİ</h2>
-            <p style="text-align:center;">Hoş geldin <strong>Mustafa</strong>! Siteyi buradan tam kontrol edebilirsin.</p>
+            <p style="text-align:center;">Hoş geldin <strong>Mustafa</strong>! Konsol siparişlerini ve Liberty City ayarlarını buradan yönetebilirsin.</p>
 
-            <!-- Bakiye & Sıfırlama -->
+            <!-- Konsol Sipariş Bildirimleri / Onay Kuyruğu -->
+            <div class="admin-section-card">
+                <h3>📦 KONSOL SİPARİŞ BİLDİRİMLERİ (KABUL / REDDET)</h3>
+                <div id="adminOrdersList"></div>
+            </div>
+
             <div class="admin-section-card">
                 <h3>💵 SINIRSIZ BAKİYE EKLE</h3>
                 <div class="admin-row-2">
-                    <input type="number" id="adminDollarInput" class="modal-input" placeholder="Dolar Tutarı (Örn: 10000)">
+                    <input type="number" id="adminDollarInput" class="modal-input" placeholder="Dolar Tutarı (Örn: 50000)">
                     <button onclick="adminAddMoney()" class="modal-btn gold-btn">DOLAR EKLE</button>
                 </div>
-                <button onclick="adminResetAccount()" class="modal-btn" style="background:#2b124c; font-size:11px; margin-top:6px;">KÜTÜPHANE & BAKİYEYİ SIFIRLA</button>
+                <button onclick="adminResetAccount()" class="modal-btn" style="background:#1c2836; color:#b7c8db; font-size:12px; margin-top:6px;">KÜTÜPHANE & BAKİYEYİ SIFIRLA</button>
             </div>
 
-            <!-- Anons Yapma -->
             <div class="admin-section-card">
                 <h3>📢 SİTEDEN ANONS YAP</h3>
                 <input type="text" id="adminAnnouncementInput" class="modal-input" placeholder="Sitenin en üstünde görünecek anonsu yaz...">
                 <button onclick="adminPublishAnnouncement()" class="modal-btn">ANONS YAYINLA</button>
             </div>
 
-            <!-- Tarih ve Zaman Değiştirme -->
             <div class="admin-section-card">
                 <h3>⏰ ÇIKIŞ TARİHİ VE ZAMANINI DEĞİŞTİR</h3>
-                <input type="text" id="adminCountdownLabel" class="modal-input" placeholder="Sayaç Başlığı (Örn: OYUN 31 ARALIKTA YAYINDA)">
+                <input type="text" id="adminCountdownLabel" class="modal-input" placeholder="Sayaç Başlığı (Örn: LIBERTY CITY 31 ARALIKTA AÇILIYOR)">
                 <div class="admin-row-2">
                     <input type="date" id="adminDateInput" class="modal-input">
                     <input type="time" id="adminTimeInput" class="modal-input" step="1">
@@ -908,18 +969,16 @@
                 <button onclick="adminUpdateCountdown()" class="modal-btn gold-btn">TARİH & SAATİ GÜNCELLE</button>
             </div>
 
-            <!-- Yeni Oyun Versiyonu Ekleme -->
             <div class="admin-section-card">
                 <h3>🎮 YENİ OYUN VERSİYONU EKLE</h3>
                 <div class="admin-row-2">
-                    <input type="text" id="newEditionName" class="modal-input" placeholder="Versiyon Adı (Örn: ULTIMATE EDITION)">
+                    <input type="text" id="newEditionName" class="modal-input" placeholder="Versiyon Adı (Örn: SYNDICATE EDITION)">
                     <input type="number" id="newEditionPrice" class="modal-input" placeholder="Fiyat ($)" step="0.01">
                 </div>
-                <input type="text" id="newEditionPerks" class="modal-input" placeholder="İçindekiler (Virgülle ayır: Özel Araç, VIP Kostüm, Erken Erişim)">
+                <input type="text" id="newEditionPerks" class="modal-input" placeholder="İçindekiler (Virgülle ayır: Broker Penthouse, Özel Zırhlı Araç)">
                 <button onclick="adminAddEdition()" class="modal-btn">MAĞAZAYA VERSİYON EKLE</button>
             </div>
 
-            <!-- Yeni Konsol Ekleme -->
             <div class="admin-section-card">
                 <h3>🕹️ YENİ KONSOL EKLE</h3>
                 <div class="admin-row-2">
@@ -930,7 +989,6 @@
                 <button onclick="adminAddConsole()" class="modal-btn gold-btn">KONSOL EKLE</button>
             </div>
 
-            <!-- Admin Şifre Değiştirme -->
             <div class="admin-section-card">
                 <h3>🔐 ADMIN ŞİFRESİNİ DEĞİŞTİR</h3>
                 <div class="admin-row-2">
@@ -939,7 +997,7 @@
                 </div>
             </div>
 
-            <div id="adminMsg" style="color:#00ff66; text-align:center; font-weight:700; font-size:14px; margin-top:8px;"></div>
+            <div id="adminMsg" style="color:#2ecc71; text-align:center; font-weight:700; font-size:14px; margin-top:8px;"></div>
         </div>
     </div>
 
@@ -948,7 +1006,7 @@
         <div class="logo">CYBERNORTH GAMES</div>
         <nav>
             <a href="#characters">KARAKTERLER</a>
-            <a href="#features">ÖZELLİKLER</a>
+            <a href="#features">LIBERTY CITY</a>
             <a href="#specs">SİSTEM</a>
             <a href="#shop">OYUN SHOP</a>
             <a href="#consoles">KONSOL SHOP</a>
@@ -966,10 +1024,9 @@
 
     <!-- Ana Hero & Geri Sayım Alanı -->
     <section class="hero" id="release">
-        <div class="retro-sun"></div>
-        <div class="badge">GRAND REAL CITY AUTO 2</div>
-        <h1>ŞEHRİN KONTROLÜNÜ ELİNE AL</h1>
-        <p class="subtitle">Neon ışıkların altında kuralları yeniden yazmaya hazır ol.</p>
+        <div class="badge">GRAND REAL CITY AUTO 3</div>
+        <h1>LIBERTY CITY'DE HAYATTA KAL</h1>
+        <p class="subtitle">Yağmurlu gökdelenler, köprülerin ötesindeki karanlık sokaklar ve dört büyük bölge seni bekliyor.</p>
 
         <div class="countdown-container">
             <div class="countdown-title" id="dynamicCountdownTitle">OYUN 31 ARALIKTA YAYINDA — ÇIKIŞA KALAN SÜRE</div>
@@ -987,35 +1044,35 @@
         <h2 class="section-title">KARAKTERLER</h2>
         <div class="characters-grid">
             <div class="char-card">
-                <h3>TREVOR</h3>
-                <p>Sokakların sert ve tecrübeli ismi. Kuralları kendi koyar, tehlikeden kaçmaz.</p>
+                <h3>NIKO</h3>
+                <p>Limandan şehre yeni inen, geçmişinden kaçıp Liberty City'de kendi imparatorluğunu kurmaya çalışan isim.</p>
             </div>
             <div class="char-card">
-                <h3>LUCIA</h3>
-                <p>Zekası ve planlarıyla şehrin altını üstüne getiren cesur lider.</p>
+                <h3>ROMAN</h3>
+                <p>Broker bölgesindeki taksi durağının sahibi. Büyük hayalleri ve bitmeyen borçlarıyla her işin içinde.</p>
             </div>
             <div class="char-card">
-                <h3>ALEX</h3>
-                <p>Şehrin gizli operasyonlarındaki en güvenilir ve hızlı kontak noktası.</p>
+                <h3>ELENA</h3>
+                <p>Algonquin finans kulelerinde çalışan, şehrin yeraltı ağıyla bağlantılı kilit isim.</p>
             </div>
         </div>
     </section>
 
-    <!-- Oyun Özellikleri -->
+    <!-- Liberty City Özellikleri -->
     <section class="section-container" id="features">
-        <h2 class="section-title">OYUN ÖZELLİKLERİ</h2>
+        <h2 class="section-title">LIBERTY CITY ÖZELLİKLERİ</h2>
         <div class="features-grid">
             <div class="feature-box">
-                <h4>🌴 Devasa Açık Dünya</h4>
-                <p>Neon sokaklar, sahiller ve keşfedilmeyi bekleyen gizli bölgeler seni bekliyor.</p>
+                <h4>🗽 4 Büyük Ada & Köprü</h4>
+                <p>Broker, Dukes, Bohan ve Algonquin sokaklarını yağmurlu gece atmosferinde keşfet.</p>
             </div>
             <div class="feature-box">
-                <h4>🚗 Gelişmiş Araç Fiziği</h4>
-                <p>Özel modifiye seçenekleriyle süper spor arabaların ve motorların sınırlarını zorla.</p>
+                <h4>🚕 Gerçekçi Şehir Fiziği</h4>
+                <p>Trafik, metro hatları, liman çatışmaları ve gelişmiş araç süspansiyon fizikleri.</p>
             </div>
             <div class="feature-box">
-                <h4>🎵 Özel Radyo Kanalları</h4>
-                <p>Oynarken ruhunuza işleyecek synthwave ve retro müzik istasyonları.</p>
+                <h4>📻 Liberty Radyo İstasyonları</h4>
+                <p>Klasik hip-hop, rock ve doğu yakası sokak müzikleri eşliğinde sürüş keyfi.</p>
             </div>
         </div>
     </section>
@@ -1027,19 +1084,19 @@
             <div class="spec-card">
                 <h3>MİNİMAL GEREKSİNİMLER</h3>
                 <ul>
-                    <li><strong>İşletim Sistemi:</strong> Windows 10 / Mobil Sürüm 11+</li>
-                    <li><strong>İşlemci:</strong> Intel Core i3 / Dengi</li>
-                    <li><strong>RAM:</strong> 4 GB RAM</li>
-                    <li><strong>Depolama:</strong> 10 GB Boş Alan</li>
+                    <li><strong>İşletim Sistemi:</strong> Windows 10 / 64-bit</li>
+                    <li><strong>İşlemci:</strong> Intel Core i5 / Ryzen 3</li>
+                    <li><strong>RAM:</strong> 8 GB RAM</li>
+                    <li><strong>Depolama:</strong> 120 GB SSD Alanı</li>
                 </ul>
             </div>
             <div class="spec-card">
                 <h3>ÖNERİLEN SİSTEM</h3>
                 <ul>
                     <li><strong>İşletim Sistemi:</strong> Windows 11</li>
-                    <li><strong>İşlemci:</strong> Intel Core i5 / Ryzen 5</li>
-                    <li><strong>RAM:</strong> 8 GB RAM</li>
-                    <li><strong>Depolama:</strong> 15 GB SSD Alanı</li>
+                    <li><strong>İşlemci:</strong> Intel Core i7 / Ryzen 5 7600</li>
+                    <li><strong>RAM:</strong> 16 GB RAM</li>
+                    <li><strong>Depolama:</strong> 250 GB NVMe SSD</li>
                 </ul>
             </div>
         </div>
@@ -1047,12 +1104,12 @@
 
     <!-- OYUN MAĞAZASI ($) -->
     <section class="section-container" id="shop">
-        <h2 class="section-title">OFFICIAL GAME SHOP ($)</h2>
+        <h2 class="section-title">LIBERTY CITY GAME SHOP ($)</h2>
         <div id="gameEditionsGrid" class="cards"></div>
         <div id="shopStatusMsg" style="text-align:center; margin-top:20px; font-size:16px; font-weight:700;"></div>
     </section>
 
-    <!-- KONSOL MAĞAZASI (PS5 & XBOX SERIES X/S - GÜNCEL FİYATLAR) -->
+    <!-- KONSOL MAĞAZASI -->
     <section class="section-container" id="consoles">
         <h2 class="section-title">KONSOL MAĞAZASI (PS5 & XBOX SERIES X/S)</h2>
         <div id="consolesGrid" class="cards"></div>
@@ -1065,18 +1122,18 @@
         <div class="interactive-grid">
             
             <div class="panel-box">
-                <h3 style="font-family:'Orbitron',sans-serif; color:#00f3ff; margin-bottom:15px; font-size:19px;">1. AKTİVASYON KODUNU GİR</h3>
+                <h3 style="font-family:'Oswald',sans-serif; color:#66c2ff; margin-bottom:12px; font-size:21px; letter-spacing:1px;">1. AKTİVASYON KODUNU GİR</h3>
                 <p>Oyunu satın aldıktan sonra sol taraftaki <strong>Kütüphanem</strong> bölümünde oluşan kodu buraya gir.</p>
                 <div class="redeem-input-group">
-                    <input type="text" id="promoCodeInput" class="redeem-input" placeholder="GRCA2-XXXXX" maxlength="15">
+                    <input type="text" id="promoCodeInput" class="redeem-input" placeholder="GRCA3-XXXXX" maxlength="15">
                     <button onclick="redeemGameCode()" class="action-btn">ONAYLA</button>
                 </div>
                 <div id="redeemResult"></div>
             </div>
 
             <div class="panel-box download-panel">
-                <h3 style="font-family:'Orbitron',sans-serif; color:#ff007f; margin-bottom:15px; font-size:19px;">2. OYUNU İNDİR (250 GB)</h3>
-                <p id="downloadDesc">Önce sol kutudan aktivasyon kodunu onayla, ardından indirmeyi başlat.</p>
+                <h3 style="font-family:'Oswald',sans-serif; color:#f5b800; margin-bottom:12px; font-size:21px; letter-spacing:1px;">2. OYUNU İNDİR (250 GB)</h3>
+                <p id="downloadDesc">Önce sol kutudan aktivasyon kodunu onayla, ardından ön yüklemeyi başlat.</p>
                 <button id="downloadBtn" onclick="startFakeDownload()" class="action-btn download-action-btn" style="width:100%;" disabled>🔒 ÖNCE KODU ONAYLA</button>
                 
                 <div class="progress-container" id="progressContainer">
@@ -1102,60 +1159,26 @@
     </section>
 
     <footer>
-        &copy; 2026 CyberNorth Games. Tüm hakları saklıdır.
+        &copy; 2026 CyberNorth Games — Grand Real City Auto 3: Liberty City. Tüm hakları saklıdır.
     </footer>
 
-    <!-- Müzik Oynatıcı -->
-    <iframe width="0" height="0" src="https://www.youtube.com/embed/K7f_7eXBdOI?autoplay=1&loop=1&playlist=K7f_7eXBdOI" title="GTA 6 Theme" frameborder="0" allow="autoplay"></iframe>
-
-    <button onclick="toggleMusic()" id="musicBtn" style="
-        position: fixed;
-        bottom: 20px;
-        right: 195px;
-        background: linear-gradient(45deg, #00f3ff, #8338ec);
-        color: #ffffff;
-        padding: 12px 18px;
-        border-radius: 50px;
-        font-family: sans-serif;
-        font-weight: 900;
-        font-size: 12px;
-        z-index: 9999;
-        cursor: pointer;
-        border: 2px solid #ffffff;
-    ">🎵 MÜZİK: AÇIK</button>
-
-    <a href="https://discord.gg/DISCORD_DAVET_LINKIN" target="_blank" style="
-        position: fixed;
-        bottom: 20px;
-        right: 20px;
-        background: linear-gradient(45deg, #ff007f, #00f3ff);
-        color: #ffffff;
-        padding: 12px 20px;
-        border-radius: 50px;
-        font-family: sans-serif;
-        font-weight: 900;
-        font-size: 12px;
-        z-index: 9999;
-        text-decoration: none;
-        border: 2px solid #ffffff;
-    ">7/24 CANLI DESTEK</a>
-
     <script>
-        // ================= VARSAYILAN SİTE AYARLARI =================
+        const BALANCE_LIMIT = 15000;
+
         const defaultEditions = [
             {
                 id: "normal",
-                title: "NORMAL VERSION",
-                price: 49.99,
+                title: "STANDARD LIBERTY EDITION",
+                price: 59.99,
                 featured: false,
-                perks: ["Oyun Aktivasyon Kodu", "3 Adet Ücretsiz Kostüm", "Erken Ön Yükleme Erişimi"]
+                perks: ["Grand Real City Auto 3 Aktivasyon Kodu", "Broker Başlangıç Dairesi", "Ön Yükleme Erişimi"]
             },
             {
                 id: "deluxe",
-                title: "DELUXE VERSION",
-                price: 79.99,
+                title: "LIBERTY SYNDICATE DELUXE",
+                price: 89.99,
                 featured: true,
-                perks: ["Deluxe Aktivasyon Kodu", "5 Özel Araç & Deniz Manzaralı Ev", "VIP Kurucu Rozeti & Avantajlar"]
+                perks: ["Deluxe Aktivasyon Kodu", "Algonquin Gökdelen Dairesi", "5 Özel Araç & Zırhlı SUV", "VIP Kurucu Rozeti"]
             }
         ];
 
@@ -1186,39 +1209,57 @@
             }
         ];
 
-        let siteConfig = JSON.parse(localStorage.getItem("cng_site_config_v1")) || {
+        let siteConfig = JSON.parse(localStorage.getItem("grca3_site_config_v2")) || {
             adminPassword: "2026",
-            announcement: "📢 DUYURU: Grand Real City Auto 2 ön siparişleri açıldı! Kütüphanendeki kod ile ön yüklemeyi başlatabilirsin.",
+            adminBalance: 0,
+            announcement: "📢 DUYURU: Grand Real City Auto 3 — Liberty City ön siparişleri açıldı! Kütüphanendeki kod ile ön yüklemeyi başlatabilirsin.",
             countdownTitle: "OYUN 31 ARALIKTA YAYINDA — ÇIKIŞA KALAN SÜRE",
             targetDateISO: "2026-12-31T00:00:00",
             editions: defaultEditions,
-            consoles: defaultConsoles
+            consoles: defaultConsoles,
+            consoleOrders: []
         };
 
-        let currentUser = JSON.parse(localStorage.getItem("cng_user_v3")) || null;
+        let usersDB = JSON.parse(localStorage.getItem("grca3_users_db_v1")) || {};
+        let currentUsername = localStorage.getItem("grca3_active_user_v1") || null;
         let isCodeVerified = false;
 
-        function saveSiteConfig() {
-            localStorage.setItem("cng_site_config_v1", JSON.stringify(siteConfig));
+        function getCurrentUser() {
+            if (!currentUsername) return null;
+            if (!usersDB[currentUsername]) {
+                usersDB[currentUsername] = {
+                    username: currentUsername,
+                    isAdmin: currentUsername.toUpperCase() === "MUSTAFA" || currentUsername.toUpperCase() === "ADMIN",
+                    balance: 0,
+                    library: []
+                };
+            }
+            return usersDB[currentUsername];
         }
 
-        function saveUser() {
-            localStorage.setItem("cng_user_v3", JSON.stringify(currentUser));
+        function saveAll() {
+            localStorage.setItem("grca3_site_config_v2", JSON.stringify(siteConfig));
+            localStorage.setItem("grca3_users_db_v1", JSON.stringify(usersDB));
+            if (currentUsername) {
+                localStorage.setItem("grca3_active_user_v1", currentUsername);
+            } else {
+                localStorage.removeItem("grca3_active_user_v1");
+            }
         }
 
         function generateActivationCode() {
             const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-            let code = "GRCA2-";
+            let code = "GRCA3-";
             for (let i = 0; i < 5; i++) {
                 code += chars.charAt(Math.floor(Math.random() * chars.length));
             }
             return code;
         }
 
-        // ================= GİRİŞ & KULLANICI SİSTEMİ =================
         function initApp() {
             applySiteConfigUI();
-            if (currentUser && currentUser.username) {
+            const user = getCurrentUser();
+            if (user) {
                 document.getElementById("loginModal").style.display = "none";
                 updateWalletUI();
                 renderLibrary();
@@ -1238,33 +1279,38 @@
             }
 
             const upperName = usernameRaw.toUpperCase();
-            let isAdmin = false;
+            const isAdmin = upperName === "MUSTAFA" || upperName === "ADMIN";
 
-            if (upperName === "MUSTAFA" || upperName === "ADMIN") {
-                if (password !== siteConfig.adminPassword) {
-                    errorEl.innerText = "❌ Hatalı admin şifresi!";
-                    return;
-                }
-                isAdmin = true;
+            if (isAdmin && password !== siteConfig.adminPassword) {
+                errorEl.innerText = "❌ Hatalı admin şifresi!";
+                return;
             }
 
-            currentUser = {
-                username: usernameRaw,
-                isAdmin: isAdmin,
-                balance: 0,
-                library: []
-            };
+            currentUsername = usernameRaw;
+            if (!usersDB[currentUsername]) {
+                usersDB[currentUsername] = {
+                    username: currentUsername,
+                    isAdmin: isAdmin,
+                    balance: isAdmin ? siteConfig.adminBalance : 0,
+                    library: []
+                };
+            } else {
+                usersDB[currentUsername].isAdmin = isAdmin;
+                if (isAdmin) {
+                    usersDB[currentUsername].balance = siteConfig.adminBalance;
+                }
+            }
 
-            saveUser();
+            saveAll();
             document.getElementById("loginModal").style.display = "none";
             updateWalletUI();
             renderLibrary();
         }
 
         function logoutUser() {
-            localStorage.removeItem("cng_user_v3");
-            currentUser = null;
+            currentUsername = null;
             isCodeVerified = false;
+            saveAll();
             document.getElementById("loginUsername").value = "";
             document.getElementById("loginPassword").value = "";
             document.getElementById("loginError").innerText = "";
@@ -1273,14 +1319,19 @@
         }
 
         function updateWalletUI() {
-            if (!currentUser) return;
-            document.getElementById("displayUsername").innerText = (currentUser.isAdmin ? "👑 " : "👤 ") + currentUser.username;
-            document.getElementById("displayBalance").innerText = "$" + currentUser.balance.toFixed(2);
-            document.getElementById("adminPanelBtn").style.display = currentUser.isAdmin ? "inline-block" : "none";
+            const user = getCurrentUser();
+            if (!user) return;
+            const pendingCount = siteConfig.consoleOrders.filter(o => o.status === "pending").length;
+
+            document.getElementById("displayUsername").innerText = (user.isAdmin ? "👑 " : "👤 ") + user.username;
+            document.getElementById("displayBalance").innerText = "$" + user.balance.toFixed(2);
+
+            const adminBtn = document.getElementById("adminPanelBtn");
+            adminBtn.style.display = user.isAdmin ? "inline-block" : "none";
+            adminBtn.innerText = pendingCount > 0 ? `👑 ADMIN PANEL (${pendingCount})` : "👑 ADMIN PANEL";
             renderEditions();
         }
 
-        // ================= MAĞAZA RENDER (OYUN VERSİYONLARI & KONSOL) =================
         function applySiteConfigUI() {
             document.getElementById("siteAnnouncementBar").innerText = siteConfig.announcement;
             document.getElementById("dynamicCountdownTitle").innerText = siteConfig.countdownTitle;
@@ -1290,13 +1341,13 @@
 
         function renderEditions() {
             const grid = document.getElementById("gameEditionsGrid");
+            const user = getCurrentUser();
             grid.innerHTML = "";
 
             siteConfig.editions.forEach(ed => {
-                const ownedGame = currentUser && currentUser.library.find(item => item.id === ed.id);
+                const ownedGame = user && user.library.find(item => item.id === ed.id);
                 const card = document.createElement("div");
                 card.className = "card" + (ed.featured ? " featured" : "");
-
                 const perksHtml = ed.perks.map(p => `<li>✓ ${p}</li>`).join("");
 
                 card.innerHTML = `
@@ -1319,15 +1370,15 @@
 
             siteConfig.consoles.forEach(con => {
                 const card = document.createElement("div");
-                card.className = "card console-card";
+                card.className = "card";
                 card.innerHTML = `
                     <div>
                         <h3>${con.title}</h3>
                         <div class="price">$${Number(con.price).toFixed(2)}</div>
                         <ul>
                             <li>✓ ${con.spec}</li>
-                            <li>✓ Resmi Distribütör Garantisi</li>
-                            <li>✓ Grand Real City Auto 2 Uyumlu</li>
+                            <li>✓ Admin Onaylı Teslimat</li>
+                            <li>✓ Liberty City 4K Uyumlu</li>
                         </ul>
                     </div>
                     <button class="buy-btn" onclick="buyConsole('${con.id}')">KONSOLU AL ($${Number(con.price).toFixed(2)})</button>
@@ -1338,7 +1389,8 @@
 
         function buyEdition(editionId) {
             const statusMsg = document.getElementById("shopStatusMsg");
-            if (!currentUser) {
+            const user = getCurrentUser();
+            if (!user) {
                 openModal("loginModal");
                 return;
             }
@@ -1346,39 +1398,42 @@
             const ed = siteConfig.editions.find(item => item.id === editionId);
             if (!ed) return;
 
-            const existingGame = currentUser.library.find(item => item.id === ed.id);
+            const existingGame = user.library.find(item => item.id === ed.id);
             if (existingGame) {
-                statusMsg.style.color = "#00f3ff";
-                statusMsg.innerHTML = `ℹ️ Bu sürüm zaten Kütüphanende! Kodun: <strong style="color:#ffbe0b;">${existingGame.code}</strong>`;
+                statusMsg.style.color = "#66c2ff";
+                statusMsg.innerHTML = `ℹ️ Bu sürüm zaten Kütüphanende! Kodun: <strong style="color:#f5b800;">${existingGame.code}</strong>`;
                 return;
             }
 
-            if (currentUser.balance < ed.price) {
-                statusMsg.style.color = "#ff007f";
+            if (user.balance < ed.price) {
+                statusMsg.style.color = "#ff7a8f";
                 statusMsg.innerText = `❌ Yetersiz bakiye! ${ed.title} için $${Number(ed.price).toFixed(2)} gerekiyor.`;
                 return;
             }
 
             const newCode = generateActivationCode();
-            currentUser.balance -= Number(ed.price);
-            currentUser.library.push({
+            user.balance -= Number(ed.price);
+            if (user.isAdmin) siteConfig.adminBalance = user.balance;
+
+            user.library.push({
                 id: ed.id,
                 title: ed.title,
                 code: newCode,
                 isConsole: false
             });
 
-            saveUser();
+            saveAll();
             updateWalletUI();
             renderLibrary();
 
-            statusMsg.style.color = "#00ff66";
-            statusMsg.innerHTML = `🎉 SATIN ALINDI! <strong>${ed.title}</strong> Kütüphanene eklendi.<br>Özel İndirme Kodun: <span style="color:#ffbe0b; font-family:'Orbitron'; font-size:20px;">${newCode}</span>`;
+            statusMsg.style.color = "#2ecc71";
+            statusMsg.innerHTML = `🎉 SATIN ALINDI! <strong>${ed.title}</strong> Kütüphanene eklendi.<br>Özel İndirme Kodun: <span style="color:#f5b800; font-family:'Orbitron'; font-size:20px;">${newCode}</span>`;
         }
 
         function buyConsole(consoleId) {
             const msg = document.getElementById("consoleStatusMsg");
-            if (!currentUser) {
+            const user = getCurrentUser();
+            if (!user) {
                 openModal("loginModal");
                 return;
             }
@@ -1386,32 +1441,45 @@
             const con = siteConfig.consoles.find(item => item.id === consoleId);
             if (!con) return;
 
-            if (currentUser.balance < con.price) {
-                msg.style.color = "#ff007f";
+            if (user.balance < con.price) {
+                msg.style.color = "#ff7a8f";
                 msg.innerText = `❌ Yetersiz bakiye! ${con.title} için $${Number(con.price).toFixed(2)} gerekiyor.`;
                 return;
             }
 
-            currentUser.balance -= Number(con.price);
-            currentUser.library.push({
-                id: con.id + "_" + Date.now(),
+            // Para emanette tutulur; admin kabul ederse admine, reddederse alıcıya iade edilir
+            const orderId = "ORD-" + Date.now();
+            user.balance -= Number(con.price);
+            if (user.isAdmin) siteConfig.adminBalance = user.balance;
+
+            user.library.push({
+                id: orderId,
                 title: "🕹️ " + con.title,
-                code: "KONSOL-SIPARIS",
+                status: "pending",
                 isConsole: true
             });
 
-            saveUser();
+            siteConfig.consoleOrders.unshift({
+                id: orderId,
+                buyer: user.username,
+                consoleName: con.title,
+                price: Number(con.price),
+                status: "pending",
+                createdAt: new Date().toLocaleString("tr-TR")
+            });
+
+            saveAll();
             updateWalletUI();
             renderLibrary();
 
-            msg.style.color = "#00ff66";
-            msg.innerText = `🎉 ${con.title} ($${Number(con.price).toFixed(2)}) satın alındı ve sol taraftaki Kütüphanene eklendi!`;
+            msg.style.color = "#f5b800";
+            msg.innerText = `⏳ ${con.title} siparişi oluşturuldu! Admin paneline bildirim gönderildi (Kabul/Red bekleniyor).`;
         }
 
-        // ================= KÜTÜPHANE =================
         function renderLibrary() {
             const listEl = document.getElementById("libraryList");
-            if (!currentUser || !currentUser.library || currentUser.library.length === 0) {
+            const user = getCurrentUser();
+            if (!user || !user.library || user.library.length === 0) {
                 listEl.innerHTML = `
                     <div class="library-empty">
                         Kütüphanende henüz oyun veya konsol yok.<br><br>
@@ -1422,17 +1490,32 @@
             }
 
             listEl.innerHTML = "";
-            currentUser.library.forEach(item => {
+            user.library.forEach(item => {
                 const card = document.createElement("div");
-                card.className = "lib-game-card" + (item.id.includes("deluxe") ? " deluxe" : "");
+                const cardClass = item.isConsole
+                    ? (item.status === "rejected" ? "rejected" : item.status === "pending" ? "pending" : "")
+                    : (item.id.includes("deluxe") ? "deluxe" : "");
+                card.className = "lib-game-card " + cardClass;
 
                 if (item.isConsole) {
+                    const badgeText = item.status === "accepted"
+                        ? "✓ ONAYLANDI"
+                        : item.status === "rejected"
+                            ? "✕ REDDEDİLDİ (İADE)"
+                            : "⏳ ONAY BEKLİYOR";
+                    const badgeClass = item.status || "pending";
+                    const statusLabel = item.status === "accepted"
+                        ? "TESLİMAT HAZIR"
+                        : item.status === "rejected"
+                            ? "BAKİYEYE İADE EDİLDİ"
+                            : "ADMİN İNCELİYOR";
+
                     card.innerHTML = `
                         <div class="lib-game-title">${item.title}</div>
-                        <div class="lib-game-badge">✓ SİPARİŞ ONAYLANDI</div>
+                        <div class="lib-game-badge ${badgeClass}">${badgeText}</div>
                         <div class="lib-code-box">
-                            <small>DURUM:</small>
-                            <strong>TESLİMAT HAZIR</strong>
+                            <small>SİPARİŞ DURUMU:</small>
+                            <strong>${statusLabel}</strong>
                         </div>
                     `;
                 } else {
@@ -1450,6 +1533,81 @@
             });
         }
 
+        function renderAdminOrders() {
+            const container = document.getElementById("adminOrdersList");
+            if (!siteConfig.consoleOrders.length) {
+                container.innerHTML = `<p style="margin:0; color:#7d92ab;">Henüz konsol siparişi yok.</p>`;
+                return;
+            }
+
+            container.innerHTML = "";
+            siteConfig.consoleOrders.forEach(order => {
+                const div = document.createElement("div");
+                div.className = "order-item";
+
+                const statusText = order.status === "accepted"
+                    ? "<span style='color:#2ecc71; font-weight:700;'>KABUL EDİLDİ</span>"
+                    : order.status === "rejected"
+                        ? "<span style='color:#ff7a8f; font-weight:700;'>REDDEDİLDİ (İADE EDİLDİ)</span>"
+                        : "<span style='color:#f5b800; font-weight:700;'>BEKLİYOR</span>";
+
+                const actionsHtml = order.status === "pending"
+                    ? `
+                        <div class="order-actions">
+                            <button class="accept-btn" onclick="handleOrderDecision('${order.id}', 'accept')">KABUL ET</button>
+                            <button class="reject-btn" onclick="handleOrderDecision('${order.id}', 'reject')">REDDET</button>
+                        </div>
+                    `
+                    : `<div>${statusText}</div>`;
+
+                div.innerHTML = `
+                    <div class="order-meta">
+                        <strong>${order.consoleName}</strong> — <strong>$${order.price.toFixed(2)}</strong><br>
+                        Alıcı: <strong>${order.buyer}</strong> • ${order.createdAt} • ${statusText}
+                    </div>
+                    ${actionsHtml}
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function handleOrderDecision(orderId, decision) {
+            const adminUser = getCurrentUser();
+            if (!adminUser || !adminUser.isAdmin) return;
+
+            const order = siteConfig.consoleOrders.find(o => o.id === orderId);
+            if (!order || order.status !== "pending") return;
+
+            const buyerUser = usersDB[order.buyer];
+            if (buyerUser) {
+                const libItem = buyerUser.library.find(i => i.id === order.id);
+                if (libItem) {
+                    libItem.status = decision === "accept" ? "accepted" : "rejected";
+                }
+            }
+
+            if (decision === "accept") {
+                order.status = "accepted";
+                siteConfig.adminBalance += order.price;
+                adminUser.balance = siteConfig.adminBalance;
+                document.getElementById("adminMsg").innerText = `✅ Sipariş kabul edildi! $${order.price.toFixed(2)} admin bakiyene eklendi.`;
+            } else {
+                order.status = "rejected";
+                if (buyerUser) {
+                    buyerUser.balance += order.price;
+                    if (buyerUser.isAdmin) {
+                        siteConfig.adminBalance = buyerUser.balance;
+                    }
+                }
+                document.getElementById("adminMsg").innerText = `↩️ Sipariş reddedildi! $${order.price.toFixed(2)} ${order.buyer} kullanıcısına iade edildi.`;
+            }
+
+            saveAll();
+            updateWalletUI();
+            renderLibrary();
+            renderAdminOrders();
+        }
+
         function autoFillCode(code) {
             const input = document.getElementById("promoCodeInput");
             input.value = code;
@@ -1457,7 +1615,6 @@
             redeemGameCode();
         }
 
-        // ================= BAKİYE & ADMIN İŞLEMLERİ =================
         function openModal(id) {
             document.getElementById(id).style.display = "flex";
         }
@@ -1467,13 +1624,15 @@
         }
 
         function openAdminModal() {
-            if (!currentUser || !currentUser.isAdmin) return;
+            const user = getCurrentUser();
+            if (!user || !user.isAdmin) return;
             document.getElementById("adminAnnouncementInput").value = siteConfig.announcement;
             document.getElementById("adminCountdownLabel").value = siteConfig.countdownTitle;
             const dtParts = siteConfig.targetDateISO.split("T");
             document.getElementById("adminDateInput").value = dtParts[0] || "2026-12-31";
             document.getElementById("adminTimeInput").value = (dtParts[1] || "00:00:00").slice(0, 8);
             document.getElementById("adminMsg").innerText = "";
+            renderAdminOrders();
             openModal("adminModal");
         }
 
@@ -1482,65 +1641,74 @@
         }
 
         function depositMoney() {
+            const user = getCurrentUser();
+            if (!user) return;
             const amount = parseFloat(document.getElementById("depositAmount").value);
             const msg = document.getElementById("walletMsg");
 
             if (isNaN(amount) || amount <= 0) {
-                msg.style.color = "#ffbe0b";
+                msg.style.color = "#f5b800";
                 msg.innerText = "⚠️ Geçerli bir tutar girin!";
                 return;
             }
 
-            if (currentUser.balance + amount > 250) {
-                msg.style.color = "#ff007f";
-                msg.innerText = `❌ Bakiye sınırı en fazla $250.00! Şu an en fazla $${(250 - currentUser.balance).toFixed(2)} ekleyebilirsiniz.`;
+            if (user.balance + amount > BALANCE_LIMIT) {
+                msg.style.color = "#ff7a8f";
+                msg.innerText = `❌ Bakiye sınırı en fazla $${BALANCE_LIMIT.toLocaleString("en-US")}.00! Şu an en fazla $${(BALANCE_LIMIT - user.balance).toFixed(2)} ekleyebilirsiniz.`;
                 return;
             }
 
-            currentUser.balance += amount;
-            saveUser();
+            user.balance += amount;
+            if (user.isAdmin) siteConfig.adminBalance = user.balance;
+            saveAll();
             updateWalletUI();
-            msg.style.color = "#00ff66";
+            msg.style.color = "#2ecc71";
             msg.innerText = `✅ Hesabınıza $${amount.toFixed(2)} eklendi!`;
             document.getElementById("depositAmount").value = "";
         }
 
         function adminAddMoney() {
-            if (!currentUser || !currentUser.isAdmin) return;
+            const user = getCurrentUser();
+            if (!user || !user.isAdmin) return;
             const amount = parseFloat(document.getElementById("adminDollarInput").value);
             if (isNaN(amount) || amount <= 0) {
                 document.getElementById("adminMsg").innerText = "⚠️ Dolar tutarı girin!";
                 return;
             }
-            currentUser.balance += amount;
-            saveUser();
+            user.balance += amount;
+            siteConfig.adminBalance = user.balance;
+            saveAll();
             updateWalletUI();
             document.getElementById("adminMsg").innerText = `👑 $${amount.toFixed(2)} bakiyene eklendi!`;
             document.getElementById("adminDollarInput").value = "";
         }
 
         function adminResetAccount() {
-            if (!currentUser || !currentUser.isAdmin) return;
-            currentUser.balance = 0;
-            currentUser.library = [];
-            saveUser();
+            const user = getCurrentUser();
+            if (!user || !user.isAdmin) return;
+            user.balance = 0;
+            user.library = [];
+            siteConfig.adminBalance = 0;
+            saveAll();
             updateWalletUI();
             renderLibrary();
             document.getElementById("adminMsg").innerText = "🔄 Bakiye ve kütüphane sıfırlandı.";
         }
 
         function adminPublishAnnouncement() {
-            if (!currentUser || !currentUser.isAdmin) return;
+            const user = getCurrentUser();
+            if (!user || !user.isAdmin) return;
             const text = document.getElementById("adminAnnouncementInput").value.trim();
             if (!text) return;
             siteConfig.announcement = text;
-            saveSiteConfig();
+            saveAll();
             applySiteConfigUI();
             document.getElementById("adminMsg").innerText = "📢 Site anonsu güncellendi!";
         }
 
         function adminUpdateCountdown() {
-            if (!currentUser || !currentUser.isAdmin) return;
+            const user = getCurrentUser();
+            if (!user || !user.isAdmin) return;
             const title = document.getElementById("adminCountdownLabel").value.trim();
             const dateVal = document.getElementById("adminDateInput").value;
             const timeVal = document.getElementById("adminTimeInput").value || "00:00:00";
@@ -1555,13 +1723,14 @@
             if (title) {
                 siteConfig.countdownTitle = title;
             }
-            saveSiteConfig();
+            saveAll();
             applySiteConfigUI();
             document.getElementById("adminMsg").innerText = "⏰ Geri sayım tarihi ve saati güncellendi!";
         }
 
         function adminAddEdition() {
-            if (!currentUser || !currentUser.isAdmin) return;
+            const user = getCurrentUser();
+            if (!user || !user.isAdmin) return;
             const name = document.getElementById("newEditionName").value.trim().toUpperCase();
             const price = parseFloat(document.getElementById("newEditionPrice").value);
             const perksRaw = document.getElementById("newEditionPerks").value.trim();
@@ -1573,7 +1742,7 @@
 
             const perks = perksRaw
                 ? perksRaw.split(",").map(s => s.trim()).filter(Boolean)
-                : ["Özel Oyun Versiyonu", "Aktivasyon Kodu"];
+                : ["Özel Liberty City Versiyonu", "Aktivasyon Kodu"];
 
             siteConfig.editions.push({
                 id: "custom_ed_" + Date.now(),
@@ -1583,7 +1752,7 @@
                 perks: perks
             });
 
-            saveSiteConfig();
+            saveAll();
             renderEditions();
             document.getElementById("newEditionName").value = "";
             document.getElementById("newEditionPrice").value = "";
@@ -1592,7 +1761,8 @@
         }
 
         function adminAddConsole() {
-            if (!currentUser || !currentUser.isAdmin) return;
+            const user = getCurrentUser();
+            if (!user || !user.isAdmin) return;
             const name = document.getElementById("newConsoleName").value.trim();
             const price = parseFloat(document.getElementById("newConsolePrice").value);
             const spec = document.getElementById("newConsoleSpec").value.trim() || "Yeni Nesil Oyun Konsolu";
@@ -1609,7 +1779,7 @@
                 spec: spec
             });
 
-            saveSiteConfig();
+            saveAll();
             renderConsoles();
             document.getElementById("newConsoleName").value = "";
             document.getElementById("newConsolePrice").value = "";
@@ -1618,40 +1788,41 @@
         }
 
         function adminChangePassword() {
-            if (!currentUser || !currentUser.isAdmin) return;
+            const user = getCurrentUser();
+            if (!user || !user.isAdmin) return;
             const newPass = document.getElementById("newAdminPassInput").value.trim();
             if (!newPass) {
                 document.getElementById("adminMsg").innerText = "⚠️ Yeni şifre yazmalısın!";
                 return;
             }
             siteConfig.adminPassword = newPass;
-            saveSiteConfig();
+            saveAll();
             document.getElementById("newAdminPassInput").value = "";
             document.getElementById("adminMsg").innerText = "🔐 Admin şifren başarıyla değiştirildi!";
         }
 
-        // ================= KOD ONAYLAMA & İNDİRME =================
         function redeemGameCode() {
             const input = document.getElementById("promoCodeInput").value.trim().toUpperCase();
             const resultDiv = document.getElementById("redeemResult");
             const downloadBtn = document.getElementById("downloadBtn");
             const downloadDesc = document.getElementById("downloadDesc");
+            const user = getCurrentUser();
 
             if (!input) {
-                resultDiv.innerHTML = "<span style='color: #ffbe0b;'>⚠️ Lütfen kütüphanendeki kodu gir!</span>";
+                resultDiv.innerHTML = "<span style='color: #f5b800;'>⚠️ Lütfen kütüphanendeki kodu gir!</span>";
                 return;
             }
 
-            const validUserGame = currentUser && currentUser.library.find(g => !g.isConsole && g.code === input);
+            const validUserGame = user && user.library.find(g => !g.isConsole && g.code === input);
 
             if (validUserGame) {
                 isCodeVerified = true;
-                resultDiv.innerHTML = `<span style='color: #00ff66;'>✅ ${validUserGame.title} kodu onaylandı! Sağ taraftan indirebilirsin.</span>`;
+                resultDiv.innerHTML = `<span style='color: #2ecc71;'>✅ ${validUserGame.title} kodu onaylandı! Sağ taraftan indirebilirsin.</span>`;
                 downloadBtn.disabled = false;
                 downloadBtn.innerText = "⬇️ OYUNU İNDİRMEYİ BAŞLAT";
                 downloadDesc.innerText = "Kod doğrulandı! İndirmeyi başlatmak için butona tıkla.";
             } else {
-                resultDiv.innerHTML = "<span style='color: #ff3355;'>❌ Geçersiz kod! Önce mağazadan oyunu satın alıp kütüphanendeki kodu gir.</span>";
+                resultDiv.innerHTML = "<span style='color: #ff7a8f;'>❌ Geçersiz kod! Önce mağazadan oyunu satın alıp kütüphanendeki kodu gir.</span>";
             }
         }
 
@@ -1672,7 +1843,7 @@
             const noticeBanner = document.getElementById("releaseNoticeBanner");
 
             btn.style.display = "none";
-            desc.innerHTML = "Grand Real City Auto 2 (250 GB) indiriliyor...";
+            desc.innerHTML = "Grand Real City Auto 3 — Liberty City (250 GB) indiriliyor...";
             container.style.display = "block";
 
             let currentPercent = 0;
@@ -1687,7 +1858,7 @@
                     currentPercent = 100;
                     clearInterval(interval);
                     fill.style.width = "100%";
-                    desc.innerHTML = "<span style='color:#00ff66; font-weight:900;'>✅ İNDİRME TAMAMLANDI!</span>";
+                    desc.innerHTML = "<span style='color:#2ecc71; font-weight:900;'>✅ İNDİRME TAMAMLANDI!</span>";
                     progressText.innerHTML = "İndirildi %100";
                     sizeText.innerHTML = "250 GB / 250 GB";
                     timeText.innerHTML = "Tamamlandı";
@@ -1701,24 +1872,6 @@
                     timeText.innerHTML = `Kalan: ${remainingSeconds} sn`;
                 }
             }, 1000);
-        }
-
-        // ================= MÜZİK & SAYAÇ =================
-        let isMusicPlaying = true;
-        function toggleMusic() {
-            const iframe = document.querySelector('iframe');
-            const btn = document.getElementById('musicBtn');
-            if (isMusicPlaying) {
-                iframe.src = "";
-                btn.innerHTML = "🔇 MÜZİK: KAPALI";
-                btn.style.background = "#333";
-                isMusicPlaying = false;
-            } else {
-                iframe.src = "https://www.youtube.com/embed/K7f_7eXBdOI?autoplay=1&loop=1&playlist=K7f_7eXBdOI";
-                btn.innerHTML = "🎵 MÜZİK: AÇIK";
-                btn.style.background = "linear-gradient(45deg, #00f3ff, #8338ec)";
-                isMusicPlaying = true;
-            }
         }
 
         setInterval(() => {
@@ -1737,7 +1890,7 @@
                 document.getElementById("r-minutes").innerText = String(minutes).padStart(2, '0');
                 document.getElementById("r-seconds").innerText = String(seconds).padStart(2, '0');
             } else {
-                document.getElementById("releaseCountdown").innerHTML = "<div style='color:#00ff66; font-family:Orbitron; font-size:24px; font-weight:900;'>OYUN YAYINDA!</div>";
+                document.getElementById("releaseCountdown").innerHTML = "<div style='color:#2ecc71; font-family:Oswald; font-size:28px; font-weight:700;'>LIBERTY CITY YAYINDA!</div>";
             }
         }, 1000);
 
